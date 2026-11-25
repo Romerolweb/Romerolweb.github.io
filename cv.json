@@ -44,35 +44,34 @@
       "position": "Software Developer (Contract)",
       "url": "https://prxvault.com",
       "startDate": "2026-01",
-      "summary": "Full-stack development on a consumer cashback and rewards platform (Next.js, TypeScript, Supabase, PostgreSQL, Deno Edge Functions), plus internal automation tooling in Python used by both engineers and AI agents.",
+      "summary": "Full-stack development on a consumer cashback and rewards platform (Next.js, TypeScript, Supabase, PostgreSQL, Deno serverless functions), plus Python automation used by both engineers and AI agents.",
       "location": "Brisbane, Australia (Remote)",
       "categorized_highlights": {
         "Software Engineer": [
-          "Cut search from 3.5 to 6 seconds down to 0.4 to 1.2 seconds for members: traced the bottlenecks with network (HAR) analysis and AI-assisted debugging, then replaced client-side filtering with ranked PostgreSQL full-text search, moved query building to the Next.js server, and cut front-end re-renders.",
-          "Benchmarked each performance change with HAR captures and scripts and documented the decisions, so improvements are measured and regressions are prevented.",
-          "Turned a three-hour manual operations job into a 15-minute one by designing an internal Python CLI (Pydantic-typed core, reusable as an API) that engineers and AI agents both run: it matches related records across large data sets in seconds, checks consistency and reports, with built-in constraints against misuse. Later applied the same approach in TypeScript to automate manual cloud work.",
+          "Cut member search from 3.5–6 seconds to 0.4–1.2 seconds: traced the bottlenecks with network (HAR) analysis and AI-assisted debugging, then moved filtering to ranked PostgreSQL full-text search built on the Next.js server.",
+          "Benchmarked every performance change and documented the decisions, so improvements are measured and regressions are caught.",
+          "Designed an internal Python CLI (Pydantic) that engineers and AI agents both run safely; it matches related records across large data sets in seconds and turned a three-hour manual operations task into a 15-minute one. Applied the same approach in TypeScript to automate manual cloud work.",
           "Built Claude Code skills and CLI automations that engineers and AI agents run through the same secure commands.",
-          "Used AI coding agents (Claude Code, Herdr) together with IDE quality checks (JetBrains WebStorm) to deliver faster while keeping architecture, business requirements and code quality under human judgement.",
-          "Identified security vulnerabilities with AI-assisted review and proposed fixes before they reached production, and reviewed pull requests to protect data integrity across ETL cycles and automations.",
-          "Integrated a third-party partner end to end with serverless functions (Deno, Hono): catalogue sync, idempotent user provisioning, transaction sync and notifications, with schema-validated boundaries (Zod) and fixture-driven unit tests.",
-          "Proposed and researched CloudEvents (the CNCF open event standard) while designing the events sent to a third party; the team adopted it as its standard event format.",
-          "Designed a many-to-many data model with bulk-update procedures that feeds catalogue filtering.",
-          "Built a content-rich detail page and hardened signup with stricter input validation.",
-          "Achieved front-end accessibility compliance across interactive components (keyboard navigation, prefers-reduced-motion, eslint-plugin-jsx-a11y)."
+          "Used AI coding agents (Claude Code, Herdr) with IDE quality checks (JetBrains WebStorm) to deliver faster while keeping architecture, business requirements and code quality under human judgement.",
+          "Found security vulnerabilities through AI-assisted review and proposed fixes before they reached production, and reviewed pull requests to protect data integrity across ETL and automation workflows.",
+          "Integrated an external partner end to end with serverless functions (Deno, Hono): catalogue sync, idempotent user provisioning, transaction sync and notifications, with schema-validated boundaries (Zod) and unit tests.",
+          "Proposed CloudEvents, the CNCF open event standard, while designing events sent to a partner; the team adopted it as its standard event format.",
+          "Designed a many-to-many data model with bulk-update procedures behind the catalogue filters.",
+          "Built a content-rich detail page, hardened signup with stricter input validation, and improved accessibility across interactive components (keyboard navigation, reduced motion, automated lint checks)."
         ],
         "DevOps": [
-          "Added heartbeat monitoring to every scheduled job and made batch runs retry, so a single upstream failure no longer stalls a run.",
-          "Scheduled a daily asset reconciliation job and migrated graphics to object storage.",
-          "Centralised configuration handling behind a schema-validated accessor for serverless functions.",
-          "Improved mobile performance by converting images to WebP, splitting bundles, and coalescing concurrent data fetches.",
+          "Added heartbeat monitoring to every scheduled job and automatic retries to batch runs, so one upstream failure no longer stalls a run.",
+          "Automated a daily asset reconciliation job and moved graphics to object storage.",
+          "Centralised configuration behind a schema-validated accessor shared by the serverless functions.",
+          "Improved mobile performance by converting images to WebP, splitting bundles and combining concurrent data requests.",
           "Introduced conditional CI gates and a minimum pull-request test checklist.",
-          "Retired legacy subsystems through staged, reviewed migrations."
+          "Retired legacy subsystems through staged, reviewed database migrations."
         ],
         "Leadership": [
-          "Performed application security reviews and presented recommendations to engineering leadership.",
-          "Took part in architecture decisions with other engineers before implementation, which raised code quality, reduced bugs and kept collaborative development cohesive.",
-          "Authored Architecture Decision Records (ADRs) and documented processes, scripts and benchmarks so decisions stay traceable.",
-          "Delivered features under agile methodologies."
+          "Conducted a platform security audit and presented a remediation report and security roadmap to engineering leadership.",
+          "Took part in architecture decisions with other engineers before implementation, which raised code quality, reduced bugs and kept collaborative work cohesive.",
+          "Wrote Architecture Decision Records and documented processes, scripts and benchmarks so decisions stay traceable.",
+          "Delivered features in an agile team."
         ],
         "Data": [
           "Analysed platform data with SQL to answer product and leadership questions, turning them into decisions on the catalogue and search."
@@ -707,6 +706,6 @@
   "meta": {
     "canonical": "https://github.com/jsonresume/resume-schema/blob/v1.0.0/schema.json",
     "version": "v1.0.0",
-    "lastModified": "2026-11-25"
+    "lastModified": "2026-11-26"
   }
 }
