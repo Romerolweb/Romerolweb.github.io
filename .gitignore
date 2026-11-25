@@ -20,5 +20,6 @@ Thumbs.db
 !.claude/skills/
 
 # Local working docs (not published)
+Work.md
 docs/*
 !docs/ADR/

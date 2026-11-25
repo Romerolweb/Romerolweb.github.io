@@ -99,7 +99,7 @@ To support this feature, the `work` entries in `cv.json` use a `categorized_high
 
 ## 👨‍💻 About Me
 
-Software Engineer with professional experience since 2017 across full-stack development, application security, and cloud infrastructure. Master of Information Technology (Cybersecurity), CQUniversity, Australia (2025). Currently a Software Developer at PRX Vault, Brisbane, and a part-time Software Engineer at Let's Lyric.
+Software Engineer with professional experience since 2017 across full-stack development, AI-assisted engineering, application security, and cloud infrastructure. Master of Information Technology (Cybersecurity), CQUniversity, Australia (2025). Currently a Software Developer at PRX Vault, Brisbane.
 
 ### Connect With Me
 

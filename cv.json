@@ -1,9 +1,9 @@
 {
   "basics": {
     "name": "Sebastian Romero Laguna",
-    "label": "Software Engineer | Full-Stack & Security",
+    "label": "Software Engineer | Full-Stack, AI & Security",
     "url": "https://romerolweb.github.io",
-    "summary": "Software Engineer with professional experience since 2017, working across full-stack web development, application security, and cloud infrastructure. Holds a Master of Information Technology (Cybersecurity) from CQUniversity, Australia (graduated 2025, GPA 5.786/7.0). Has worked across startup, enterprise, and academic settings in Colombia, the United States, and Australia. Currently a Software Developer (contractor) at PRX Vault, Brisbane, and a part-time Software Engineer at Let's Lyric.",
+    "summary": "Software Engineer who ships full-stack products and makes existing systems faster, safer and easier to operate. In the current role at PRX Vault (Brisbane), cut member search from several seconds to about one, turned a three-hour manual operations job into a 15-minute one with a tool that engineers and AI agents can both run safely, and found security vulnerabilities before they reached production. Works daily with AI coding agents (Claude Code) and builds the skills, command-line tools and guardrails that keep their output reviewable, backed by benchmarks, pull-request review and written architecture decisions. Professional experience since 2017 across Colombia, the United States and Australia. Master of Information Technology (Networks and Information Security major, Artificial Intelligence minor), CQUniversity, 2025.",
     "location": {
       "address": "",
       "postalCode": "",
@@ -44,99 +44,102 @@
       "position": "Software Developer (Contract)",
       "url": "https://prxvault.com",
       "startDate": "2026-01",
-      "summary": "Full-stack development on a consumer cashback and rewards platform (Next.js, TypeScript, Supabase, PostgreSQL, Deno Edge Functions).",
+      "summary": "Full-stack development on a consumer cashback and rewards platform (Next.js, TypeScript, Supabase, PostgreSQL, Deno Edge Functions), plus internal automation tooling in Python used by both engineers and AI agents.",
       "location": "Brisbane, Australia (Remote)",
       "categorized_highlights": {
         "Software Engineer": [
-          "Made cashback search 89% faster for members by replacing client-side filtering with ranked PostgreSQL full-text search (BM25-style ranking, GIN index), building the query and view model on the Next.js server, cutting front-end re-renders, and moving infrastructure to a better-placed availability zone; later unified the Wildfire and PokitPal catalogues behind one search RPC.",
-          "Designed Baker, an internal automation tool that lets the team record repetitive operational tasks and replay them securely without storing credentials, turning a three-hour manual job into a 15-minute one.",
-          "Integrated the PokitPal cashback partner end to end with Supabase Edge Functions (Deno, Hono): two-phase offer catalogue sync, idempotent user provisioning for AU/NZ members, transaction sync, and HubSpot notifications, with zod-validated boundaries and fixture-driven unit tests.",
-          "Designed a merchant-to-category many-to-many model with bulk-replace RPCs and canonical category keys, feeding catalogue filters and Customer.io events.",
-          "Built the cashback merchant detail page (timeline, tips, exclusions accordion backed by a keyword-scoring heuristic) and hardened signup with country-anchored phone validation, reCAPTCHA host verification, and PII-redacted logs.",
-          "Decommissioned the legacy PRX token and giveaway subsystems (Edge Functions, pg_cron jobs, pgmq queues, schema, and UI) through staged, reviewed migrations.",
+          "Cut search from 3.5 to 6 seconds down to 0.4 to 1.2 seconds for members: traced the bottlenecks with network (HAR) analysis and AI-assisted debugging, then replaced client-side filtering with ranked PostgreSQL full-text search, moved query building to the Next.js server, and cut front-end re-renders.",
+          "Benchmarked each performance change with HAR captures and scripts and documented the decisions, so improvements are measured and regressions are prevented.",
+          "Turned a three-hour manual operations job into a 15-minute one by designing an internal Python CLI (Pydantic-typed core, reusable as an API) that engineers and AI agents both run: it matches related records across large data sets in seconds, checks consistency and reports, with built-in constraints against misuse. Later applied the same approach in TypeScript to automate manual cloud work.",
+          "Built Claude Code skills and CLI automations that engineers and AI agents run through the same secure commands.",
+          "Used AI coding agents (Claude Code, Herdr) together with IDE quality checks (JetBrains WebStorm) to deliver faster while keeping architecture, business requirements and code quality under human judgement.",
+          "Identified security vulnerabilities with AI-assisted review and proposed fixes before they reached production, and reviewed pull requests to protect data integrity across ETL cycles and automations.",
+          "Integrated a third-party partner end to end with serverless functions (Deno, Hono): catalogue sync, idempotent user provisioning, transaction sync and notifications, with schema-validated boundaries (Zod) and fixture-driven unit tests.",
+          "Proposed and researched CloudEvents (the CNCF open event standard) while designing the events sent to a third party; the team adopted it as its standard event format.",
+          "Designed a many-to-many data model with bulk-update procedures that feeds catalogue filtering.",
+          "Built a content-rich detail page and hardened signup with stricter input validation.",
           "Achieved front-end accessibility compliance across interactive components (keyboard navigation, prefers-reduced-motion, eslint-plugin-jsx-a11y)."
         ],
         "DevOps": [
-          "Added Sentry Crons heartbeats to every scheduled Edge Function (Wildfire sync, PokitPal sync, logo sync) and made self-chained batch runs retry, so a single upstream 503 no longer stalls a run.",
-          "Scheduled daily merchant-logo reconciliation via pg_cron and an Edge Function, and migrated cashback graphics to Supabase Storage.",
-          "Centralised environment-variable handling behind a schema-validated, lazily evaluated accessor shared by all Edge Functions, and enabled Row Level Security on client-facing tables.",
-          "Improved mobile performance by converting production images to WebP, splitting bundles with @next/bundle-analyzer, and coalescing concurrent Supabase fetches.",
-          "Introduced conditional CI gates and a minimum pull-request test checklist."
+          "Added heartbeat monitoring to every scheduled job and made batch runs retry, so a single upstream failure no longer stalls a run.",
+          "Scheduled a daily asset reconciliation job and migrated graphics to object storage.",
+          "Centralised configuration handling behind a schema-validated accessor for serverless functions.",
+          "Improved mobile performance by converting images to WebP, splitting bundles, and coalescing concurrent data fetches.",
+          "Introduced conditional CI gates and a minimum pull-request test checklist.",
+          "Retired legacy subsystems through staged, reviewed migrations."
         ],
         "Leadership": [
-          "Conducted a platform security audit identifying vulnerabilities across authentication and data access layers; authored a remediation report and security roadmap presented to engineering leadership.",
-          "Authored Architecture Decision Records (ADRs) for full-text search, server-resolved merchant logos, and Edge Function standards.",
-          "Delivered features under agile methodologies using Jira and Confluence."
+          "Performed application security reviews and presented recommendations to engineering leadership.",
+          "Took part in architecture decisions with other engineers before implementation, which raised code quality, reduced bugs and kept collaborative development cohesive.",
+          "Authored Architecture Decision Records (ADRs) and documented processes, scripts and benchmarks so decisions stay traceable.",
+          "Delivered features under agile methodologies."
         ],
         "Data": [
-          "Analysed platform data with SQL to explain merchant, category, and offer behaviour to product and leadership, turning questions into decisions on the catalogue and search."
+          "Analysed platform data with SQL to answer product and leadership questions, turning them into decisions on the catalogue and search."
         ]
       }
     },
     {
-      "name": "Let's Lyric",
-      "position": "Software Engineer (Part-time)",
-      "url": "https://letslyric.app",
-      "startDate": "2026-04",
-      "summary": "Real-time collaborative worship presentation platform (Next.js, Go, Spring Boot, Supabase, Redis, Fly.io).",
-      "location": "Remote",
+      "name": "Platform Recipes (Continuous Delivery Pty Ltd)",
+      "position": "Software Developer (Contract, Part-time)",
+      "url": "https://www.platform.recipes",
+      "startDate": "2025-10",
+      "endDate": "2025-12",
+      "summary": "Developer tools and web product work for a platform-engineering company, hired on contract after the internship with the same team.",
+      "location": "Brisbane, Australia",
       "categorized_highlights": {
         "Software Engineer": [
-          "Built the Bible module end to end: a Go (Gin) API with multi-version passage lookup, cross-version equivalences, ETag caching and gzip, plus the web reference parser and version picker supporting English and Spanish book names.",
-          "Delivered the stage-monitor feature: typed layout contracts, WebSocket transport with inbound reconciliation, a read-only stage route, and a layout editor with aspect-ratio templates.",
-          "Shipped the medley editor, song likes, and a first-run onboarding wizard, routing write paths through the catalog API.",
-          "Moved song search to a ranked lexical query ordered by title, author, then lyrics."
+          "Developed Koala (koala.md), a desktop Markdown reader and editor built with Go (Wails) and React/TypeScript: gitignore-aware folder scanning with negation support, native .md file handling, .docx/.odt import, and rendered Mermaid and D2 diagrams. It is well suited to reviewing the Markdown that AI agents produce.",
+          "Led the design and development of a cross-platform CLI in Go (macOS, Linux, Windows) that scans repository dependencies through the GitHub API, stores the metadata in SQLite and uses Go concurrency, built for DevOps workflows and CI/CD pipelines.",
+          "Built web application features in Next.js, TypeScript and Tailwind CSS, including subscriptions, Markdown rendering, and authentication and authorisation."
         ],
         "DevOps": [
-          "Replaced the multi-step local setup with a one-command Docker Compose environment (self-hosted Supabase, Redis, all services) and a GitHub Actions gate running typecheck, lint, i18n, and tests on every pull request.",
-          "Tuned Fly.io deployments (scale-to-zero, gateway header buffers) and gated every analytics provider behind explicit user consent."
+          "Handled code signing for the macOS desktop app and deployments to static hosting."
         ],
         "Leadership": [
-          "Reviewed and merged pull requests across the web, infrastructure, and gateway repositories, and recorded Architecture Decision Records for the medley write contract and Bible schedule recovery."
+          "Recorded Architecture Decision Records (ADRs) in Confluence, analysed requirements, and delivered through Jira under agile methodologies."
+        ],
+        "Data": [
+          "Wrote SQL queries to analyse the dependency data gathered through the GitHub API."
         ]
       }
     },
     {
-      "name": "Platform Recipes",
-      "position": "Software Developer",
+      "name": "Platform Recipes (Continuous Delivery Pty Ltd)",
+      "position": "Software Engineer (Postgraduate ICT Internship, CQUniversity)",
       "url": "https://www.platform.recipes",
-      "startDate": "2024-07",
-      "endDate": "2025-12",
-      "summary": "Full-stack software development using modern JavaScript frameworks and agile delivery.",
+      "startDate": "2025-07",
+      "endDate": "2025-09",
+      "summary": "Internship placement for the CQUniversity Master of Information Technology, returning to the team from the earlier contract and leading into the next one.",
+      "location": "Brisbane, Australia",
+      "categorized_highlights": {
+        "Software Engineer": [
+          "Wrote technical guides on Kubernetes and multi-cloud deployment, based on hands-on deployments with Terraform on AWS, Azure and GCP."
+        ],
+        "DevOps": [
+          "Evaluated AWS EKS, Azure AKS, GCP and Rancher for container orchestration through proof-of-concept work.",
+          "Used Terraform to deploy infrastructure on AWS, Azure and GCP.",
+          "Created and managed Kubernetes clusters with kubectl for deployment and scaling tests, and configured add-ons including External DNS and Argo CD.",
+          "Explored CI/CD pipeline options for the platform's tooling."
+        ]
+      }
+    },
+    {
+      "name": "Platform Recipes (Continuous Delivery Pty Ltd)",
+      "position": "Software Developer (Contract, Part-time)",
+      "url": "https://www.platform.recipes",
+      "startDate": "2024-09",
+      "endDate": "2025-02",
+      "summary": "Full-stack development on the Platform Recipes web product, alongside Master's study.",
       "location": "Brisbane, Australia",
       "categorized_highlights": {
         "Software Engineer": [
           "Developed and maintained features using Next.js, TypeScript, and Tailwind CSS.",
-          "Contributed to front-end and back-end development across the platform's product suite."
+          "Contributed to front-end and back-end development across the platform's product suite.",
+          "Developed features that present content from structured raw formats on the web."
         ],
         "Leadership": [
           "Collaborated on task planning and delivery under agile methodologies."
-        ]
-      }
-    },
-    {
-      "name": "Platform Recipes",
-      "position": "Software Developer (Contract)",
-      "url": "https://www.platform.recipes",
-      "startDate": "2024-03",
-      "endDate": "2024-06",
-      "summary": "DevOps tooling, CLI development, and infrastructure work.",
-      "location": "Brisbane, Australia",
-      "categorized_highlights": {
-        "DevOps": [
-          "Evaluated AWS EKS, AKS, GCP, and Rancher for container orchestration through proof-of-concept work.",
-          "Created and managed Kubernetes clusters using kubectl for application deployment and scaling tests.",
-          "Updated Infrastructure as Code using Terraform to maintain current provisioning standards.",
-          "Configured Kubernetes add-ons including External DNS and Argo CD."
-        ],
-        "Software Engineer": [
-          "Led the design and development of a cross-platform CLI application in Go for scanning repository dependencies via the GitHub API.",
-          "Used SQLite for storing metadata retrieved from API queries within the CLI tool.",
-          "Wrote SQL queries to analyse information gathered via the GitHub API.",
-          "Developed features for platform.recipes to enable web presentation of content from structured raw formats."
-        ],
-        "Leadership": [
-          "Used Jira and Confluence for task management and developed Architecture Decision Records (ADRs)."
         ]
       }
     },
@@ -145,13 +148,14 @@
       "position": "Student Ambassador",
       "url": "https://www.cqu.edu.au",
       "startDate": "2024-03",
-      "summary": "Representing the university and guiding prospective students.",
+      "endDate": "2025-11",
+      "summary": "Represented the university and guided prospective students.",
       "location": "Brisbane, Australia",
       "categorized_highlights": {
         "Leadership": [
-          "Provides information and guidance to prospective domestic and international students regarding CQUniversity courses.",
-          "Helps students select suitable degrees by reviewing their academic background and interests.",
-          "Responds to student inquiries about university programmes, campus life, and application processes."
+          "Provided information and guidance to prospective domestic and international students regarding CQUniversity courses.",
+          "Helped students select suitable degrees by reviewing their academic background and interests.",
+          "Responded to student inquiries about university programmes, campus life, and application processes."
         ]
       }
     },
@@ -172,6 +176,7 @@
         "Software Engineer": [
           "Led the design and implementation of an event management software solution.",
           "Delivered full-stack development projects for a US-based client, including REST APIs.",
+          "Migrated a US client's marketplace integration from Amazon MWS (XML) to the Selling Partner API (JSON): mapped the OAuth 2.0 flow in Python first, then implemented it in PHP with a custom SDK.",
           "Used PostgreSQL on AWS RDS for cloud-hosted application data storage."
         ],
         "Data": [
@@ -189,7 +194,6 @@
       "categorized_highlights": {
         "Software Engineer": [
           "Automated periodic data import processes from PDF to Excel using Power Query M, reducing manual processing time by over 4 hours per week.",
-          "Implemented OAuth 2.0 authentication flows to integrate with the Amazon Seller Partner API.",
           "Wrote unit tests to verify code functionality and prevent regressions.",
           "Performed software maintenance, identifying and resolving bugs in in-house applications."
         ],
@@ -258,7 +262,7 @@
     {
       "name": "Cold Chain Colombia SAS",
       "position": "Software Engineering Team Lead",
-      "startDate": "2018-03",
+      "startDate": "2018-05",
       "endDate": "2020-08",
       "summary": "Led the development of a Computerised Maintenance Management System (CMMS) and digital transformation initiatives.",
       "location": "Colombia",
@@ -480,82 +484,46 @@
   ],
   "projects": [
     {
-      "name": "Koala for Markdown",
-      "description": "Desktop Markdown reader and editor built with Wails (Go) and React/TypeScript: gitignore-aware directory scanning, native .md file handler, .docx/.odt import, and rendered Mermaid and D2 previews.",
+      "name": "Let's Lyric",
+      "description": "Real-time collaborative worship presentation platform (Next.js, Go, Spring Boot, PostgreSQL, Redis, WebSockets). Contributing as a software engineer since April 2026.",
       "highlights": [
-        "Implemented hierarchical .gitignore matching with negation support.",
-        "Native macOS integration: file handler, menu shortcuts, and a single-instance lock."
+        "Built the Bible module end to end: a Go (Gin) API with multi-version passage lookup, ETag caching and gzip, plus a web reference parser and version picker supporting English and Spanish book names.",
+        "Delivered the stage-monitor feature: typed layout contracts, WebSocket transport with reconciliation, a read-only stage route, and a layout editor with aspect-ratio templates.",
+        "Shipped the medley editor, song likes, a first-run onboarding wizard, and ranked song search.",
+        "Built the database side of a major data-model redesign in PostgreSQL: an additive schema, an idempotent ETL from the old model with pre-flight checks and reconciliation, invitation flows, and fail-closed ownership and deletion rules, all proven on fixture data in an in-process Postgres (PGlite) test suite.",
+        "Delivered that redesign in gated waves run with AI coding agents, with a verification gate before each merge, and maintained the repository's agent skills so agents and contributors follow the same non-destructive migration path.",
+        "Replaced the multi-step local setup with one command that starts and stops the whole stack (Docker Compose), plus a GitHub Actions gate running typecheck, lint, i18n, and tests on every pull request.",
+        "Reviewed and merged pull requests and recorded Architecture Decision Records."
       ],
       "keywords": [
         "Go",
-        "Wails",
-        "React",
+        "Next.js",
         "TypeScript",
-        "Desktop"
-      ],
-      "url": "https://www.platform.recipes"
-    },
-    {
-      "name": "IoT Classroom Moisture Sensors System",
-      "description": "IoT system connected to physical moisture sensors deployed across CQUniversity campuses in Rockhampton, Brisbane, Melbourne, and Sydney. Used Docker to run a cloud broker with secure data transmission.",
-      "highlights": [
-        "Maintained physical sensors for university-wide student access.",
-        "Implemented security measures for data transmission between sensors and the cloud broker."
-      ],
-      "keywords": [
-        "IoT",
+        "PostgreSQL",
+        "ETL",
+        "WebSockets",
+        "Redis",
         "Docker",
-        "CloudThings",
-        "Sensors",
-        "Security"
+        "GitHub Actions"
       ],
-      "url": "https://github.com/NEO-Software-Development/IoT-classroom-Moisture-sensors-system"
+      "url": "https://letslyric.app",
+      "roles": [
+        "Software Engineer"
+      ],
+      "startDate": "2026-04"
     },
     {
-      "name": "Evolution Strategy Project",
-      "description": "Implementation of Evolution Strategy algorithms for optimisation problems.",
+      "name": "Lingua Verse",
+      "description": "Language learning web application using the Gemini API to provide conceptual feedback on user answers and explain underlying concepts.",
       "highlights": [
-        "Applied evolutionary computation principles to solve complex optimisation tasks."
+        "Integrated the Gemini API for generative feedback on user responses.",
+        "Implemented retrieval-augmented generation (RAG) style functionality to contextualise corrections."
       ],
       "keywords": [
-        "Evolutionary Computation",
-        "Python",
-        "Optimisation",
-        "Algorithms"
-      ],
-      "url": "https://github.com/Python-Neiva/COIT29224-EvolutionStrategy"
-    },
-    {
-      "name": "Hyperparameter Optimisation of CNN",
-      "description": "Report on hyperparameter optimisation of a CNN for image classification using PSO, Grid Search, and Random Search.",
-      "highlights": [
-        "Compared Particle Swarm Optimisation (PSO), Grid Search, and Random Search for tuning CNN hyperparameters.",
-        "Analysed performance metrics to determine the most effective optimisation strategy."
-      ],
-      "keywords": [
-        "CNN",
-        "Hyperparameter Optimisation",
-        "PSO",
-        "Grid Search",
-        "Deep Learning"
-      ],
-      "url": "https://github.com/Python-Neiva/PSOImplementationInCNN"
-    },
-    {
-      "name": "Cross-Platform Dependency Scanner CLI Tool",
-      "description": "Command-line tool in Go for scanning repository dependencies via the GitHub API, designed for use in DevOps workflows and CI/CD pipelines.",
-      "highlights": [
-        "Built for portability across macOS, Linux, and Windows.",
-        "Used SQLite for local data storage and Go concurrency primitives."
-      ],
-      "keywords": [
-        "Go",
-        "CLI",
-        "DevOps",
-        "Concurrency",
-        "SQLite"
-      ],
-      "url": "https://www.platform.recipes"
+        "Generative AI",
+        "Gemini API",
+        "Education Tech"
+      ]
     },
     {
       "name": "Bakery Invoice Generator",
@@ -575,49 +543,76 @@
       "url": "https://github.com/Romerolweb/bakery-invoice-generator"
     },
     {
-      "name": "Lingua Verse",
-      "description": "Language learning web application using the Gemini API to provide conceptual feedback on user answers and explain underlying concepts.",
+      "name": "Hyperparameter Optimisation of CNN",
+      "description": "Report on hyperparameter optimisation of a CNN for image classification using PSO, Grid Search, and Random Search.",
       "highlights": [
-        "Integrated the Gemini API for generative feedback on user responses.",
-        "Implemented retrieval-augmented generation (RAG) style functionality to contextualise corrections."
+        "Compared Particle Swarm Optimisation (PSO), Grid Search, and Random Search for tuning CNN hyperparameters.",
+        "Analysed performance metrics to determine the most effective optimisation strategy."
       ],
       "keywords": [
-        "Generative AI",
-        "Gemini API",
-        "Education Tech"
-      ]
+        "CNN",
+        "Hyperparameter Optimisation",
+        "PSO",
+        "Grid Search",
+        "Deep Learning"
+      ],
+      "url": "https://github.com/Python-Neiva/PSOImplementationInCNN"
+    },
+    {
+      "name": "Evolution Strategy Project",
+      "description": "Implementation of Evolution Strategy algorithms for optimisation problems.",
+      "highlights": [
+        "Applied evolutionary computation principles to solve complex optimisation tasks."
+      ],
+      "keywords": [
+        "Evolutionary Computation",
+        "Python",
+        "Optimisation",
+        "Algorithms"
+      ],
+      "url": "https://github.com/Python-Neiva/COIT29224-EvolutionStrategy"
+    },
+    {
+      "name": "IoT Classroom Moisture Sensors System",
+      "description": "IoT system connected to physical moisture sensors deployed across CQUniversity campuses in Rockhampton, Brisbane, Melbourne, and Sydney. Used Docker to run a cloud broker with secure data transmission.",
+      "highlights": [
+        "Maintained physical sensors for university-wide student access.",
+        "Implemented security measures for data transmission between sensors and the cloud broker."
+      ],
+      "keywords": [
+        "IoT",
+        "Docker",
+        "CloudThings",
+        "Sensors",
+        "Security"
+      ],
+      "url": "https://github.com/NEO-Software-Development/IoT-classroom-Moisture-sensors-system"
     }
   ],
   "skills": [
     {
       "name": "Languages",
       "keywords": [
-        "Go",
         "TypeScript",
-        "JavaScript",
         "Python",
-        "PHP",
+        "Go",
+        "JavaScript",
         "SQL",
+        "PHP",
         "HTML",
         "CSS"
       ]
     },
     {
-      "name": "Cloud & DevOps",
+      "name": "AI Engineering",
       "keywords": [
-        "AWS (EC2, S3, Route 53, Security Groups)",
-        "Supabase",
-        "PostgreSQL (Full-Text Search, RLS, pg_cron)",
-        "Redis",
-        "Fly.io",
-        "Azure",
-        "GCP",
-        "Terraform",
-        "Docker",
-        "Kubernetes (EKS, AKS, kubectl)",
-        "GitHub Actions",
-        "CI/CD",
-        "Sentry"
+        "AI Coding Agents (Claude Code, GitHub Copilot)",
+        "Agent Skills",
+        "Agent-Safe CLI Tooling",
+        "AI-Assisted Debugging",
+        "AI-Assisted Security Review",
+        "LLM APIs (Gemini)",
+        "Machine Learning (CNN, Regression, Clustering)"
       ]
     },
     {
@@ -625,9 +620,13 @@
       "keywords": [
         "Next.js",
         "React",
-        "Hono",
         "Node.js",
         "Deno",
+        "Hono",
+        "Gin",
+        "Pydantic",
+        "FastAPI (basic)",
+        "Wails",
         "Zod",
         "Vitest",
         "Laravel",
@@ -636,36 +635,61 @@
       ]
     },
     {
+      "name": "Cloud & DevOps",
+      "keywords": [
+        "AWS (EC2, S3, RDS, Route 53, Security Groups)",
+        "Docker",
+        "Kubernetes (EKS, AKS, kubectl)",
+        "Terraform",
+        "GitHub Actions",
+        "CI/CD",
+        "Supabase",
+        "PostgreSQL (Full-Text Search, RLS, pg_cron)",
+        "Redis",
+        "Azure",
+        "GCP",
+        "Sentry"
+      ]
+    },
+    {
       "name": "Systems & Security",
       "keywords": [
-        "Linux (Ubuntu, Kali)",
+        "Application Security Audits",
+        "OAuth 2.0",
+        "Role-Based Access Control (RBAC)",
         "Row Level Security (RLS)",
         "PKI",
         "Cryptography",
-        "OAuth 2.0",
-        "Role-Based Access Control (RBAC)",
         "NIST",
+        "Linux (Ubuntu, Kali)",
         "WCAG 2.1"
       ]
     },
     {
-      "name": "AI & Data",
+      "name": "Engineering Practices",
       "keywords": [
-        "LLMs",
-        "Generative AI (Gemini, Copilot)",
-        "Machine Learning (CNN, Regression, Clustering)",
+        "REST APIs",
+        "WebSockets",
+        "CloudEvents",
+        "Automated Testing",
+        "Code Review",
+        "Performance Benchmarking (HAR Analysis)",
+        "Architecture Decision Records (ADRs)",
         "Data Analysis",
-        "ETL"
+        "ETL",
+        "Agile",
+        "Scrum"
       ]
     },
     {
       "name": "Tools",
       "keywords": [
+        "Git",
+        "GitHub",
         "Jira",
         "Confluence",
-        "Git",
-        "Scrum",
-        "Agile",
+        "JetBrains WebStorm",
+        "Herdr",
         "Draw.io"
       ]
     }
@@ -683,6 +707,6 @@
   "meta": {
     "canonical": "https://github.com/jsonresume/resume-schema/blob/v1.0.0/schema.json",
     "version": "v1.0.0",
-    "lastModified": "2026-10-05"
+    "lastModified": "2026-11-25"
   }
 }
