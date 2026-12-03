@@ -1,0 +1,29 @@
+{
+  "title": "See how I work",
+  "video": {
+    "title": "Behind the scenes of data security at PRX Vault",
+    "note": "1 minute video, plays from LinkedIn",
+    "caption": "Filmed by PRX Vault in 2026. I explain how we keep customer data protected.",
+    "embed": "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7501124003588132864?compact=1",
+    "url": "https://www.linkedin.com/posts/prx-vault_prxvault-datasecurity-softwareengineering-activity-7502500909768368128-R3yM",
+    "poster": "assets/img/featured-poster.jpg",
+    "height": 399
+  },
+  "posts": [
+    {
+      "title": "A faster search for PRX Vault members",
+      "description": "The team gets together to see the new search I built in action. A 19-second video.",
+      "url": "https://www.linkedin.com/posts/prx-vault_prxvault-startuplife-teamprx-activity-7505377592657678337-4_px"
+    },
+    {
+      "title": "Marketing vs. developers",
+      "description": "PRX Vault's marketing team replies to the developers who commented on the search video.",
+      "url": "https://www.linkedin.com/posts/prx-vault_prxvault-marketingvsdevelopers-officehumour-activity-7523142040935837696-8JZi"
+    },
+    {
+      "title": "Can it be done by Friday?",
+      "description": "Office humour from the PRX Vault team.",
+      "url": "https://www.linkedin.com/posts/prx-vault_startuplife-officehumour-workplacehumour-activity-7520593910813904896-5hJi"
+    }
+  ]
+}

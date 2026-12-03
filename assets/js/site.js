@@ -82,6 +82,11 @@ async function fetchCVData() {
         );
         cvData = { ...cv, services };
         renderCV();
+        // Optional: delete featured.json to hide the section.
+        fetch('./featured.json')
+            .then(r => (r.ok ? r.json() : null))
+            .then(renderFeatured)
+            .catch(() => {});
     } catch (error) {
         console.error('Error loading CV data:', error);
     }
@@ -211,6 +216,52 @@ function renderServices(services) {
             }
         });
     });
+}
+
+/* Featured video and posts. The video is a third-party embed, so nothing
+   loads from that site until the visitor presses play. */
+const EMBED_ORIGIN = 'https://www.linkedin.com/embed/';
+
+function renderFeatured(featured) {
+    if (!featured || !featured.video) return;
+    const { video, posts = [] } = featured;
+
+    byId('featured-title').textContent = featured.title;
+    byId('featured-caption').innerHTML =
+        `${video.caption} ${link(video.url, 'Open the post on LinkedIn')}`;
+
+    const frame = byId('featured-frame');
+    frame.style.setProperty('--frame-h', `${video.height || 399}px`);
+    const play = document.createElement('button');
+    play.type = 'button';
+    play.className = 'featured-play';
+    if (video.poster) play.style.backgroundImage = `url("${video.poster}")`;
+    play.innerHTML = `
+        <span class="featured-play-icon" aria-hidden="true"></span>
+        <span class="featured-play-text">
+            <strong>${video.title}</strong>
+            <span>${video.note || 'Plays from LinkedIn'}</span>
+        </span>`;
+    play.addEventListener('click', () => {
+        if (!String(video.embed).startsWith(EMBED_ORIGIN)) return;
+        const iframe = document.createElement('iframe');
+        iframe.src = video.embed;
+        iframe.title = video.title;
+        iframe.loading = 'lazy';
+        iframe.allowFullscreen = true;
+        frame.replaceChildren(iframe);
+        iframe.focus();
+    });
+    frame.replaceChildren(play);
+
+    byId('featured-posts').innerHTML = posts.map(post => `
+        <li>
+            <h3>${link(post.url, post.title)}</h3>
+            <p>${post.description}</p>
+        </li>`).join('');
+
+    byId('in-action').hidden = false;
+    byId('hero-video-link').hidden = false;
 }
 
 byId('current-year').textContent = new Date().getFullYear();

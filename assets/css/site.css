@@ -323,6 +323,33 @@ a {
   margin-top: var(--space-5);
 }
 
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.hero-actions .btn {
+  margin-top: 0;
+}
+
+.btn-ghost {
+  border: 1px solid var(--color-on-dark-muted);
+  background: transparent;
+  color: var(--color-on-dark);
+}
+
+.btn-ghost:hover {
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+}
+
+.btn-ghost[hidden] {
+  display: none;
+}
+
 .social-links {
   display: flex;
   flex-wrap: wrap;
@@ -374,6 +401,138 @@ a {
   font-size: var(--text-2xl);
   font-weight: 700;
   text-align: center;
+}
+
+/* Featured video and posts */
+.featured-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 504px) minmax(0, 1fr);
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.featured-video {
+  margin: 0;
+}
+
+.featured-frame {
+  height: var(--frame-h, 399px);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-dark);
+  box-shadow: var(--shadow-lg);
+}
+
+.featured-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--color-surface);
+}
+
+.featured-play {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-4);
+  width: 100%;
+  height: 100%;
+  padding: var(--space-5);
+  border: 0;
+  background: var(--color-surface-dark) center / cover no-repeat;
+  color: var(--color-on-dark);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Keeps the title readable over a photo. */
+.featured-play::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.94), rgba(15, 23, 42, 0) 55%);
+}
+
+.featured-play:focus-visible {
+  outline: none;
+  box-shadow: inset var(--ring);
+}
+
+/* Sits beside the title at the bottom, so it never covers a face in the photo. */
+.featured-play-icon {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-brand);
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.4);
+  transition: transform var(--ease), background var(--ease);
+}
+
+/* Play triangle drawn in CSS, so it does not depend on the icon font. */
+.featured-play-icon::before {
+  content: "";
+  margin-left: 4px;
+  border-style: solid;
+  border-width: 10px 0 10px 17px;
+  border-color: transparent transparent transparent #fff;
+}
+
+.featured-play:hover .featured-play-icon {
+  background: var(--color-brand-strong);
+  transform: scale(1.08);
+}
+
+.featured-play-text {
+  position: relative;
+  display: grid;
+  gap: var(--space-1);
+}
+
+.featured-play-text strong {
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+}
+
+.featured-play-text span {
+  font-size: var(--text-sm);
+  color: var(--color-on-dark-muted);
+}
+
+.featured-video figcaption {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+
+.featured-posts {
+  list-style: none;
+}
+
+.featured-posts li {
+  padding: var(--space-5) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.featured-posts li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.featured-posts h3 {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+}
+
+.featured-posts p {
+  margin-top: var(--space-2);
+  color: var(--color-ink-soft);
 }
 
 .card {
@@ -661,6 +820,7 @@ a {
   .hero-name { font-size: var(--text-3xl); }
   .hero-panel { padding: var(--space-6) var(--space-5); }
   .card { padding: var(--space-5); }
+  .featured-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
 }
 
 @media (prefers-reduced-motion: reduce) {
