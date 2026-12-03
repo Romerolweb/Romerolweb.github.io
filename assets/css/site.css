@@ -435,6 +435,7 @@ a {
   position: relative;
   display: flex;
   align-items: flex-end;
+  gap: var(--space-4);
   width: 100%;
   height: 100%;
   padding: var(--space-5);
@@ -451,7 +452,7 @@ a {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.15) 60%);
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.94), rgba(15, 23, 42, 0) 55%);
 }
 
 .featured-play:focus-visible {
@@ -459,34 +460,32 @@ a {
   box-shadow: inset var(--ring);
 }
 
+/* Sits beside the title at the bottom, so it never covers a face in the photo. */
 .featured-play-icon {
-  position: absolute;
-  top: 50%;
-  left: 50%;
+  position: relative;
+  flex: none;
   display: grid;
   place-items: center;
-  width: 72px;
-  height: 72px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   background: var(--color-brand);
-  color: #fff;
-  font-size: var(--text-2xl);
-  transform: translate(-50%, -50%);
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.4);
   transition: transform var(--ease), background var(--ease);
 }
 
 /* Play triangle drawn in CSS, so it does not depend on the icon font. */
 .featured-play-icon::before {
   content: "";
-  margin-left: 6px;
+  margin-left: 4px;
   border-style: solid;
-  border-width: 13px 0 13px 22px;
+  border-width: 10px 0 10px 17px;
   border-color: transparent transparent transparent #fff;
 }
 
 .featured-play:hover .featured-play-icon {
   background: var(--color-brand-strong);
-  transform: translate(-50%, -50%) scale(1.08);
+  transform: scale(1.08);
 }
 
 .featured-play-text {
