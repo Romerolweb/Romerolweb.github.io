@@ -146,82 +146,104 @@ function renderSkills(skills) {
         </div>`).join('');
 }
 
-/* Each job shows its first few highlights; the rest open on request. */
-const HIGHLIGHTS_SHOWN = 3;
-let jobObserver;
+/* Experience is a short list of jobs. On phones a job opens in place when
+   tapped; on wide screens its details show beside the list on hover. */
+const wideScreen = window.matchMedia('(min-width: 900px)');
+const canHover = window.matchMedia('(hover: hover)');
+const jobPanels = new Map();
+let hoverTimer;
+
+function jobDetail(job, items) {
+    const groups = [];
+    items.forEach(item => {
+        const last = groups[groups.length - 1];
+        if (last && last.tag === item.tag) last.texts.push(item.text);
+        else groups.push({ tag: item.tag, texts: [item.text] });
+    });
+    const where = [job.location, job.url ? link(job.url, 'Company website') : ''].filter(Boolean).join(' · ');
+    return `
+        ${where ? `<p class="exp-where">${where}</p>` : ''}
+        ${job.summary ? `<p class="lede">${job.summary}</p>` : ''}
+        ${groups.map(group => `
+            ${group.tag ? `<h4>${group.tag}</h4>` : ''}
+            <ul>${group.texts.map(text => `<li>${text}</li>`).join('')}</ul>`).join('')}`;
+}
 
 function renderExperience(work) {
     const targetRole = getRoleFromUrl();
     renderRoleChips(byId('role-filters'), collectRoles(work), targetRole, renderCV);
     syncRoleLinks();
 
-    const shown = [];
+    jobPanels.clear();
     byId('experience-list').innerHTML = work.map((job, index) => {
         const items = highlightsFor(job, targetRole);
         if (targetRole && items.length === 0) return '';
-        shown.push({ job, index });
-        const extra = items.length - HIGHLIGHTS_SHOWN;
+        const dates = formatRange(job.startDate, job.endDate);
+        const detail = jobDetail(job, items);
+        jobPanels.set(String(index), `
+            <h3>${job.position}</h3>
+            <p class="org">${job.name}</p>
+            <p class="meta">${dates}</p>
+            ${detail}`);
         return `
-            <article class="card entry" id="job-${index}">
-                <h3>${job.position}</h3>
-                <p class="org">${link(job.url, job.name)}</p>
-                <p class="meta">${formatRange(job.startDate, job.endDate)}${job.location ? ` · ${job.location}` : ''}</p>
-                ${job.summary ? `<p class="lede">${job.summary}</p>` : ''}
-                ${items.length ? `<ul>${items.map((item, i) => `
-                    <li${i >= HIGHLIGHTS_SHOWN ? ' hidden data-extra' : ''}>${item.tag ? `<span class="tag-small">${item.tag}</span>` : ''}${item.text}</li>`).join('')}</ul>` : ''}
-                ${extra > 0 ? `<button type="button" class="entry-more" aria-expanded="false" data-count="${items.length}">Show all ${items.length} highlights</button>` : ''}
-            </article>`;
+            <li>
+                <button type="button" class="exp-row" data-job="${index}" aria-expanded="false" aria-controls="job-${index}">
+                    <span class="exp-row-title">${job.position}</span>
+                    <span class="exp-row-org">${job.name}</span>
+                    <span class="exp-row-dates">${dates}</span>
+                </button>
+                <div class="entry exp-detail" id="job-${index}" hidden>${detail}</div>
+            </li>`;
     }).join('');
 
-    renderExperienceIndex(shown);
+    const first = byId('experience-list').querySelector('.exp-row');
+    if (first) showJobBeside(first);
+    else byId('experience-panel').innerHTML = '';
 }
 
-/* The list of jobs beside the entries. Consecutive roles at one company share a line. */
-function renderExperienceIndex(shown) {
-    const year = date => (date ? date.slice(0, 4) : 'now');
-    const groups = [];
-    shown.forEach(({ job, index }) => {
-        const name = job.name.replace(/\s*\(.*\)$/, '');
-        const last = groups[groups.length - 1];
-        if (last && last.name === name) {
-            last.ids.push(index);
-            last.start = year(job.startDate) < last.start ? year(job.startDate) : last.start;
-        } else {
-            groups.push({ name, ids: [index], start: year(job.startDate), end: year(job.endDate) });
-        }
+/* Wide screens: show a job in the panel beside the list. */
+function showJobBeside(row) {
+    byId('experience-list').querySelectorAll('.exp-row').forEach(other => {
+        if (other === row) other.setAttribute('aria-current', 'true');
+        else other.removeAttribute('aria-current');
     });
+    const panel = byId('experience-panel');
+    panel.innerHTML = jobPanels.get(row.dataset.job) || '';
+    panel.scrollTop = 0;
+}
 
-    byId('experience-index').innerHTML = `<ol>${groups.map(group => `
-        <li><a href="#job-${group.ids[0]}" data-jobs="${group.ids.join(' ')}">
-            <span>${group.name}</span>
-            <span class="exp-index-years">${group.start === group.end ? group.start : `${group.start} – ${group.end}`}</span>
-        </a></li>`).join('')}</ol>`;
-
-    if (jobObserver) jobObserver.disconnect();
-    const anchors = [...byId('experience-index').querySelectorAll('a')];
-    jobObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            const id = entry.target.id.replace('job-', '');
-            anchors.forEach(a => {
-                if (a.dataset.jobs.split(' ').includes(id)) a.setAttribute('aria-current', 'location');
-                else a.removeAttribute('aria-current');
-            });
-        });
-    }, { rootMargin: '-30% 0px -65% 0px' });
-    byId('experience-list').querySelectorAll('.entry').forEach(entry => jobObserver.observe(entry));
+/* Phones: open one job in place and close the others. */
+function toggleJobInPlace(row) {
+    const open = row.getAttribute('aria-expanded') !== 'true';
+    byId('experience-list').querySelectorAll('.exp-row').forEach(other => {
+        const expanded = other === row && open;
+        other.setAttribute('aria-expanded', String(expanded));
+        byId(other.getAttribute('aria-controls')).hidden = !expanded;
+    });
+    // Closing a long job above this one moves the page; keep the tapped job in view.
+    if (open && row.getBoundingClientRect().top < 0) row.scrollIntoView({ block: 'start' });
 }
 
 byId('experience-list').addEventListener('click', event => {
-    const button = event.target.closest('.entry-more');
-    if (!button) return;
-    const entry = button.closest('.entry');
-    const open = button.getAttribute('aria-expanded') !== 'true';
-    entry.querySelectorAll('li[data-extra]').forEach(li => { li.hidden = !open; });
-    button.setAttribute('aria-expanded', String(open));
-    button.textContent = open ? 'Show fewer' : `Show all ${button.dataset.count} highlights`;
-    // After closing a long list, bring the job back into view.
-    if (!open && entry.getBoundingClientRect().top < 0) entry.scrollIntoView({ block: 'start' });
+    const row = event.target.closest('.exp-row');
+    if (!row) return;
+    if (wideScreen.matches) showJobBeside(row);
+    else toggleJobInPlace(row);
+});
+
+byId('experience-list').addEventListener('mouseover', event => {
+    const row = event.target.closest('.exp-row');
+    if (!row || !wideScreen.matches || !canHover.matches) return;
+    clearTimeout(hoverTimer);
+    // A short pause, so crossing other jobs on the way to the panel does not switch it.
+    hoverTimer = setTimeout(() => showJobBeside(row), 120);
+});
+
+byId('experience-list').addEventListener('mouseleave', () => clearTimeout(hoverTimer));
+
+byId('experience-list').addEventListener('focusin', event => {
+    const row = event.target.closest('.exp-row');
+    if (row && wideScreen.matches) showJobBeside(row);
 });
 
 /* Marks the menu link of the section being read. */
