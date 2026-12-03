@@ -146,24 +146,105 @@ function renderSkills(skills) {
         </div>`).join('');
 }
 
+/* Each job shows its first few highlights; the rest open on request. */
+const HIGHLIGHTS_SHOWN = 3;
+let jobObserver;
+
 function renderExperience(work) {
     const targetRole = getRoleFromUrl();
     renderRoleChips(byId('role-filters'), collectRoles(work), targetRole, renderCV);
     syncRoleLinks();
 
-    byId('experience-list').innerHTML = work.map(job => {
+    const shown = [];
+    byId('experience-list').innerHTML = work.map((job, index) => {
         const items = highlightsFor(job, targetRole);
         if (targetRole && items.length === 0) return '';
+        shown.push({ job, index });
+        const extra = items.length - HIGHLIGHTS_SHOWN;
         return `
-            <article class="card entry">
+            <article class="card entry" id="job-${index}">
                 <h3>${job.position}</h3>
                 <p class="org">${link(job.url, job.name)}</p>
                 <p class="meta">${formatRange(job.startDate, job.endDate)}${job.location ? ` · ${job.location}` : ''}</p>
                 ${job.summary ? `<p class="lede">${job.summary}</p>` : ''}
-                ${items.length ? `<ul>${items.map(item => `
-                    <li>${item.tag ? `<span class="tag-small">${item.tag}</span>` : ''}${item.text}</li>`).join('')}</ul>` : ''}
+                ${items.length ? `<ul>${items.map((item, i) => `
+                    <li${i >= HIGHLIGHTS_SHOWN ? ' hidden data-extra' : ''}>${item.tag ? `<span class="tag-small">${item.tag}</span>` : ''}${item.text}</li>`).join('')}</ul>` : ''}
+                ${extra > 0 ? `<button type="button" class="entry-more" aria-expanded="false" data-count="${items.length}">Show all ${items.length} highlights</button>` : ''}
             </article>`;
     }).join('');
+
+    renderExperienceIndex(shown);
+}
+
+/* The list of jobs beside the entries. Consecutive roles at one company share a line. */
+function renderExperienceIndex(shown) {
+    const year = date => (date ? date.slice(0, 4) : 'now');
+    const groups = [];
+    shown.forEach(({ job, index }) => {
+        const name = job.name.replace(/\s*\(.*\)$/, '');
+        const last = groups[groups.length - 1];
+        if (last && last.name === name) {
+            last.ids.push(index);
+            last.start = year(job.startDate) < last.start ? year(job.startDate) : last.start;
+        } else {
+            groups.push({ name, ids: [index], start: year(job.startDate), end: year(job.endDate) });
+        }
+    });
+
+    byId('experience-index').innerHTML = `<ol>${groups.map(group => `
+        <li><a href="#job-${group.ids[0]}" data-jobs="${group.ids.join(' ')}">
+            <span>${group.name}</span>
+            <span class="exp-index-years">${group.start === group.end ? group.start : `${group.start} – ${group.end}`}</span>
+        </a></li>`).join('')}</ol>`;
+
+    if (jobObserver) jobObserver.disconnect();
+    const anchors = [...byId('experience-index').querySelectorAll('a')];
+    jobObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.id.replace('job-', '');
+            anchors.forEach(a => {
+                if (a.dataset.jobs.split(' ').includes(id)) a.setAttribute('aria-current', 'location');
+                else a.removeAttribute('aria-current');
+            });
+        });
+    }, { rootMargin: '-30% 0px -65% 0px' });
+    byId('experience-list').querySelectorAll('.entry').forEach(entry => jobObserver.observe(entry));
+}
+
+byId('experience-list').addEventListener('click', event => {
+    const button = event.target.closest('.entry-more');
+    if (!button) return;
+    const entry = button.closest('.entry');
+    const open = button.getAttribute('aria-expanded') !== 'true';
+    entry.querySelectorAll('li[data-extra]').forEach(li => { li.hidden = !open; });
+    button.setAttribute('aria-expanded', String(open));
+    button.textContent = open ? 'Show fewer' : `Show all ${button.dataset.count} highlights`;
+    // After closing a long list, bring the job back into view.
+    if (!open && entry.getBoundingClientRect().top < 0) entry.scrollIntoView({ block: 'start' });
+});
+
+/* Marks the menu link of the section being read. */
+function watchSections() {
+    const links = new Map();
+    document.querySelectorAll('.nav a[href^="#"], .mobile-nav a[href^="#"]').forEach(a => {
+        const id = a.getAttribute('href').slice(1);
+        if (!id) return;
+        links.set(id, [...(links.get(id) || []), a]);
+    });
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            links.forEach((anchors, id) => anchors.forEach(a => {
+                if (id === entry.target.id) a.setAttribute('aria-current', 'location');
+                else a.removeAttribute('aria-current');
+            }));
+            // On small screens the menu is closed, so the header names the section.
+            const current = links.get(entry.target.id);
+            byId('here').textContent = current ? current[0].textContent.trim() : '';
+        });
+    }, { rootMargin: '-30% 0px -65% 0px' });
+    document.querySelectorAll('main > section').forEach(section => observer.observe(section));
 }
 
 function renderProjects(projects) {
@@ -265,4 +346,5 @@ function renderFeatured(featured) {
 }
 
 byId('current-year').textContent = new Date().getFullYear();
+watchSections();
 fetchCVData();

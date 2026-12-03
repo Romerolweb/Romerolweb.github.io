@@ -16,6 +16,7 @@
     <header class="site-header">
       <div class="container">
         <a class="logo" href="#" aria-label="Sebastian Romero Laguna, home">Sebastian</a>
+        <span id="here" class="here" aria-hidden="true"></span>
         <nav class="nav" aria-label="Main navigation">
           <a href="#about">About</a>
           <a href="#skills">Skills</a>
@@ -98,7 +99,10 @@
         <div class="container">
           <h2 class="section-title">Professional experience</h2>
           <div id="role-filters" class="chip-row" aria-label="Filter highlights by role"></div>
-          <div id="experience-list" class="stack"></div>
+          <div class="exp-layout">
+            <nav id="experience-index" class="exp-index" aria-label="Jobs in this section"></nav>
+            <div id="experience-list" class="stack"></div>
+          </div>
         </div>
       </section>
 
