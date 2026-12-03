@@ -146,12 +146,15 @@ function renderSkills(skills) {
         </div>`).join('');
 }
 
-/* Experience is a short list of jobs. On phones a job opens in place when
-   tapped; on wide screens its details show beside the list on hover. */
+/* Experience is a timeline: one point per job, joined by a line. On phones a
+   job opens under its point when tapped; on wide screens its details show
+   beside the timeline on hover, without moving the page. */
 const wideScreen = window.matchMedia('(min-width: 900px)');
 const canHover = window.matchMedia('(hover: hover)');
+const calmMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const jobPanels = new Map();
 let hoverTimer;
+let jobBeside = null;
 
 function jobDetail(job, items) {
     const groups = [];
@@ -174,25 +177,29 @@ function renderExperience(work) {
     renderRoleChips(byId('role-filters'), collectRoles(work), targetRole, renderCV);
     syncRoleLinks();
 
+    const year = date => (date ? date.slice(0, 4) : 'now');
     jobPanels.clear();
+    jobBeside = null;
     byId('experience-list').innerHTML = work.map((job, index) => {
         const items = highlightsFor(job, targetRole);
         if (targetRole && items.length === 0) return '';
-        const dates = formatRange(job.startDate, job.endDate);
         const detail = jobDetail(job, items);
+        const years = year(job.startDate) === year(job.endDate)
+            ? year(job.startDate)
+            : `${year(job.startDate)} – ${year(job.endDate)}`;
         jobPanels.set(String(index), `
             <h3>${job.position}</h3>
             <p class="org">${job.name}</p>
-            <p class="meta">${dates}</p>
+            <p class="meta">${formatRange(job.startDate, job.endDate)}</p>
             ${detail}`);
         return `
-            <li>
+            <li class="exp-node">
                 <button type="button" class="exp-row" data-job="${index}" aria-expanded="false" aria-controls="job-${index}">
-                    <span class="exp-row-title">${job.position}</span>
-                    <span class="exp-row-org">${job.name}</span>
-                    <span class="exp-row-dates">${dates}</span>
+                    <span class="exp-dot" aria-hidden="true"></span>
+                    <span class="exp-row-org">${job.name.replace(/\s*\(.*\)$/, '')}</span>
+                    <span class="exp-row-sub">${job.position} · ${years}</span>
                 </button>
-                <div class="entry exp-detail" id="job-${index}" hidden>${detail}</div>
+                <div class="exp-fold"><div class="entry exp-detail" id="job-${index}">${detail}</div></div>
             </li>`;
     }).join('');
 
@@ -201,27 +208,36 @@ function renderExperience(work) {
     else byId('experience-panel').innerHTML = '';
 }
 
-/* Wide screens: show a job in the panel beside the list. */
+/* Wide screens: show a job in the panel beside the timeline, with a soft fade. */
 function showJobBeside(row) {
+    if (jobBeside === row.dataset.job) return;
+    jobBeside = row.dataset.job;
     byId('experience-list').querySelectorAll('.exp-row').forEach(other => {
         if (other === row) other.setAttribute('aria-current', 'true');
         else other.removeAttribute('aria-current');
     });
     const panel = byId('experience-panel');
-    panel.innerHTML = jobPanels.get(row.dataset.job) || '';
+    panel.innerHTML = jobPanels.get(jobBeside) || '';
     panel.scrollTop = 0;
+    if (!calmMotion.matches && panel.animate) {
+        panel.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+    }
 }
 
-/* Phones: open one job in place and close the others. */
+/* Phones: open one job under its point and close the others. */
 function toggleJobInPlace(row) {
     const open = row.getAttribute('aria-expanded') !== 'true';
     byId('experience-list').querySelectorAll('.exp-row').forEach(other => {
         const expanded = other === row && open;
         other.setAttribute('aria-expanded', String(expanded));
-        byId(other.getAttribute('aria-controls')).hidden = !expanded;
+        other.closest('.exp-node').classList.toggle('is-open', expanded);
     });
     // Closing a long job above this one moves the page; keep the tapped job in view.
-    if (open && row.getBoundingClientRect().top < 0) row.scrollIntoView({ block: 'start' });
+    if (open) {
+        setTimeout(() => {
+            if (row.getBoundingClientRect().top < 0) row.scrollIntoView({ block: 'start' });
+        }, calmMotion.matches ? 0 : 260);
+    }
 }
 
 byId('experience-list').addEventListener('click', event => {
@@ -235,8 +251,8 @@ byId('experience-list').addEventListener('mouseover', event => {
     const row = event.target.closest('.exp-row');
     if (!row || !wideScreen.matches || !canHover.matches) return;
     clearTimeout(hoverTimer);
-    // A short pause, so crossing other jobs on the way to the panel does not switch it.
-    hoverTimer = setTimeout(() => showJobBeside(row), 120);
+    // A short pause, so passing over other points on the way to the panel does not switch it.
+    hoverTimer = setTimeout(() => showJobBeside(row), 90);
 });
 
 byId('experience-list').addEventListener('mouseleave', () => clearTimeout(hoverTimer));

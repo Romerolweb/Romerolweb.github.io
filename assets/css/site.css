@@ -673,35 +673,37 @@ a {
   font-weight: 700;
 }
 
-/* Experience: a short list of jobs. Phones open a job in place when it is
-   tapped; wide screens show it beside the list on hover. */
+/* Experience: a timeline. One point per job, joined by a line that fades out
+   at the end. Phones open a job under its point when it is tapped; wide
+   screens show it beside the timeline on hover. */
 .exp {
   max-width: 900px;
   margin: 0 auto;
 }
 
 .exp-list {
+  position: relative;
   margin: 0;
   padding: 0;
   list-style: none;
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
 }
 
-.exp-list > li + li {
-  border-top: 1px solid var(--color-border);
+.exp-list::before {
+  content: "";
+  position: absolute;
+  top: var(--space-4);
+  bottom: 0;
+  left: 6px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--color-border) calc(100% - 56px), transparent);
 }
 
 .exp-row {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: var(--space-4);
-  row-gap: 2px;
-  align-items: center;
+  gap: 2px;
   width: 100%;
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-3) 0 var(--space-3) var(--space-6);
   border: 0;
   background: none;
   color: inherit;
@@ -710,51 +712,73 @@ a {
   cursor: pointer;
 }
 
-.exp-row-title {
-  font-weight: 700;
-  line-height: var(--leading-tight);
-  color: var(--color-ink);
-}
-
-.exp-row-org,
-.exp-row-dates {
-  grid-column: 1;
-  font-size: var(--text-sm);
+/* The point: blue, ringed in white, with a hairline so the ring shows on any background. */
+.exp-dot {
+  position: absolute;
+  top: calc(var(--space-3) + 5px);
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-brand);
+  box-shadow: 0 0 0 4px var(--color-surface), 0 0 0 5px var(--color-border);
+  transition: transform var(--ease), box-shadow var(--ease);
 }
 
 .exp-row-org {
-  font-weight: 600;
-  color: var(--color-brand-strong);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  color: var(--color-ink-soft);
+  transition: color var(--ease);
 }
 
-.exp-row-dates {
+.exp-row-sub {
+  font-size: var(--text-sm);
   color: var(--color-ink-muted);
 }
 
-/* Arrow that shows a job can be opened. */
-.exp-row::after {
-  content: "";
-  grid-column: 2;
-  grid-row: 1 / span 3;
-  width: 9px;
-  height: 9px;
-  border-right: 2px solid var(--color-ink-muted);
-  border-bottom: 2px solid var(--color-ink-muted);
-  transform: rotate(45deg);
-  transition: transform var(--ease);
+.exp-row[aria-expanded="true"] .exp-row-org,
+.exp-row[aria-current="true"] .exp-row-org {
+  color: var(--color-ink);
 }
 
-.exp-row[aria-expanded="true"]::after {
-  transform: rotate(-135deg);
+.exp-row[aria-expanded="true"] .exp-dot {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 4px var(--color-surface), 0 0 0 8px var(--color-tint);
 }
 
 .exp-row:focus-visible {
   outline: none;
-  box-shadow: inset var(--ring);
+}
+
+.exp-row:focus-visible .exp-dot {
+  box-shadow: 0 0 0 4px var(--color-surface), var(--ring);
+}
+
+/* The job's details open under its point with a short, smooth unfold. */
+.exp-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition: grid-template-rows 240ms ease, opacity 240ms ease, visibility 0s 240ms;
+}
+
+.exp-node.is-open .exp-fold {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+  transition: grid-template-rows 240ms ease, opacity 240ms ease, visibility 0s;
 }
 
 .exp-detail {
-  padding: 0 var(--space-5) var(--space-5);
+  min-height: 0;
+  overflow: hidden;
+  padding-left: var(--space-6);
+}
+
+.exp-node.is-open .exp-detail {
+  padding-bottom: var(--space-5);
 }
 
 .exp-where {
@@ -778,40 +802,38 @@ a {
 @media (min-width: 900px) {
   .exp {
     display: grid;
-    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
-    gap: var(--space-6);
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    gap: var(--space-7);
     align-items: start;
     max-width: none;
   }
 
-  .exp-row {
-    padding: var(--space-3) var(--space-5);
-    border-left: 3px solid transparent;
+  .exp-row:hover .exp-row-org {
+    color: var(--color-ink);
   }
 
-  .exp-row::after {
+  .exp-row:hover .exp-dot,
+  .exp-row[aria-current="true"] .exp-dot {
+    transform: scale(1.15);
+    box-shadow: 0 0 0 4px var(--color-surface), 0 0 0 8px var(--color-tint);
+  }
+
+  .exp-fold {
     display: none;
   }
 
-  .exp-row:hover {
-    background: var(--color-surface-alt);
-  }
-
-  .exp-row[aria-current="true"] {
-    border-left-color: var(--color-brand);
-    background: var(--color-tint);
-  }
-
-  .exp-detail {
-    display: none;
-  }
-
+  /* A fixed height, so moving between jobs never changes the length of the page. */
   .exp-panel {
     display: block;
     position: sticky;
     top: calc(var(--header-h) + var(--space-5));
-    max-height: calc(100vh - var(--header-h) - var(--space-7));
+    height: calc(100vh - var(--header-h) - var(--space-7));
+    min-height: 420px;
     overflow-y: auto;
+  }
+
+  .exp-panel:hover {
+    transform: none;
   }
 }
 
