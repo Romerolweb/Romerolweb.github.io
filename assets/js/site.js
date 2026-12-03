@@ -146,24 +146,143 @@ function renderSkills(skills) {
         </div>`).join('');
 }
 
+/* Experience is a timeline: one point per job, joined by a line. On phones a
+   job opens under its point when tapped; on wide screens its details show
+   beside the timeline on hover, without moving the page. */
+const wideScreen = window.matchMedia('(min-width: 900px)');
+const canHover = window.matchMedia('(hover: hover)');
+const calmMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const jobPanels = new Map();
+let hoverTimer;
+let jobBeside = null;
+
+function jobDetail(job, items) {
+    const groups = [];
+    items.forEach(item => {
+        const last = groups[groups.length - 1];
+        if (last && last.tag === item.tag) last.texts.push(item.text);
+        else groups.push({ tag: item.tag, texts: [item.text] });
+    });
+    const where = [job.location, job.url ? link(job.url, 'Company website') : ''].filter(Boolean).join(' · ');
+    return `
+        ${where ? `<p class="exp-where">${where}</p>` : ''}
+        ${job.summary ? `<p class="lede">${job.summary}</p>` : ''}
+        ${groups.map(group => `
+            ${group.tag ? `<h4>${group.tag}</h4>` : ''}
+            <ul>${group.texts.map(text => `<li>${text}</li>`).join('')}</ul>`).join('')}`;
+}
+
 function renderExperience(work) {
     const targetRole = getRoleFromUrl();
     renderRoleChips(byId('role-filters'), collectRoles(work), targetRole, renderCV);
     syncRoleLinks();
 
-    byId('experience-list').innerHTML = work.map(job => {
+    const year = date => (date ? date.slice(0, 4) : 'now');
+    jobPanels.clear();
+    jobBeside = null;
+    byId('experience-list').innerHTML = work.map((job, index) => {
         const items = highlightsFor(job, targetRole);
         if (targetRole && items.length === 0) return '';
+        const detail = jobDetail(job, items);
+        const years = year(job.startDate) === year(job.endDate)
+            ? year(job.startDate)
+            : `${year(job.startDate)} – ${year(job.endDate)}`;
+        jobPanels.set(String(index), `
+            <h3>${job.position}</h3>
+            <p class="org">${job.name}</p>
+            <p class="meta">${formatRange(job.startDate, job.endDate)}</p>
+            ${detail}`);
         return `
-            <article class="card entry">
-                <h3>${job.position}</h3>
-                <p class="org">${link(job.url, job.name)}</p>
-                <p class="meta">${formatRange(job.startDate, job.endDate)}${job.location ? ` · ${job.location}` : ''}</p>
-                ${job.summary ? `<p class="lede">${job.summary}</p>` : ''}
-                ${items.length ? `<ul>${items.map(item => `
-                    <li>${item.tag ? `<span class="tag-small">${item.tag}</span>` : ''}${item.text}</li>`).join('')}</ul>` : ''}
-            </article>`;
+            <li class="exp-node">
+                <button type="button" class="exp-row" data-job="${index}" aria-expanded="false" aria-controls="job-${index}">
+                    <span class="exp-dot" aria-hidden="true"></span>
+                    <span class="exp-row-org">${job.name.replace(/\s*\(.*\)$/, '')}</span>
+                    <span class="exp-row-sub">${job.position} · ${years}</span>
+                </button>
+                <div class="exp-fold"><div class="entry exp-detail" id="job-${index}">${detail}</div></div>
+            </li>`;
     }).join('');
+
+    const first = byId('experience-list').querySelector('.exp-row');
+    if (first) showJobBeside(first);
+    else byId('experience-panel').innerHTML = '';
+}
+
+/* Wide screens: show a job in the panel beside the timeline, with a soft fade. */
+function showJobBeside(row) {
+    if (jobBeside === row.dataset.job) return;
+    jobBeside = row.dataset.job;
+    byId('experience-list').querySelectorAll('.exp-row').forEach(other => {
+        if (other === row) other.setAttribute('aria-current', 'true');
+        else other.removeAttribute('aria-current');
+    });
+    const panel = byId('experience-panel');
+    panel.innerHTML = jobPanels.get(jobBeside) || '';
+    panel.scrollTop = 0;
+    if (!calmMotion.matches && panel.animate) {
+        panel.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+    }
+}
+
+/* Phones: open one job under its point and close the others. */
+function toggleJobInPlace(row) {
+    const open = row.getAttribute('aria-expanded') !== 'true';
+    byId('experience-list').querySelectorAll('.exp-row').forEach(other => {
+        const expanded = other === row && open;
+        other.setAttribute('aria-expanded', String(expanded));
+        other.closest('.exp-node').classList.toggle('is-open', expanded);
+    });
+    // Closing a long job above this one moves the page; keep the tapped job in view.
+    if (open) {
+        setTimeout(() => {
+            if (row.getBoundingClientRect().top < 0) row.scrollIntoView({ block: 'start' });
+        }, calmMotion.matches ? 0 : 260);
+    }
+}
+
+byId('experience-list').addEventListener('click', event => {
+    const row = event.target.closest('.exp-row');
+    if (!row) return;
+    if (wideScreen.matches) showJobBeside(row);
+    else toggleJobInPlace(row);
+});
+
+byId('experience-list').addEventListener('mouseover', event => {
+    const row = event.target.closest('.exp-row');
+    if (!row || !wideScreen.matches || !canHover.matches) return;
+    clearTimeout(hoverTimer);
+    // A short pause, so passing over other points on the way to the panel does not switch it.
+    hoverTimer = setTimeout(() => showJobBeside(row), 90);
+});
+
+byId('experience-list').addEventListener('mouseleave', () => clearTimeout(hoverTimer));
+
+byId('experience-list').addEventListener('focusin', event => {
+    const row = event.target.closest('.exp-row');
+    if (row && wideScreen.matches) showJobBeside(row);
+});
+
+/* Marks the menu link of the section being read. */
+function watchSections() {
+    const links = new Map();
+    document.querySelectorAll('.nav a[href^="#"], .mobile-nav a[href^="#"]').forEach(a => {
+        const id = a.getAttribute('href').slice(1);
+        if (!id) return;
+        links.set(id, [...(links.get(id) || []), a]);
+    });
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            links.forEach((anchors, id) => anchors.forEach(a => {
+                if (id === entry.target.id) a.setAttribute('aria-current', 'location');
+                else a.removeAttribute('aria-current');
+            }));
+            // On small screens the menu is closed, so the header names the section.
+            const current = links.get(entry.target.id);
+            byId('here').textContent = current ? current[0].textContent.trim() : '';
+        });
+    }, { rootMargin: '-30% 0px -65% 0px' });
+    document.querySelectorAll('main > section').forEach(section => observer.observe(section));
 }
 
 function renderProjects(projects) {
@@ -265,4 +384,5 @@ function renderFeatured(featured) {
 }
 
 byId('current-year').textContent = new Date().getFullYear();
+watchSections();
 fetchCVData();

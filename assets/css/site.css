@@ -77,6 +77,17 @@ a {
   text-decoration: none;
 }
 
+/* Names the section being read; shown only when the menu is collapsed. */
+.here {
+  display: none;
+  margin: 0 auto 0 var(--space-3);
+  padding-left: var(--space-3);
+  border-left: 1px solid var(--color-border);
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
 .nav {
   display: flex;
   align-items: center;
@@ -95,6 +106,16 @@ a {
 .nav a:hover,
 .nav a.is-primary {
   color: var(--color-brand);
+}
+
+/* The section being read. */
+.nav a[aria-current] {
+  color: var(--color-brand-strong);
+  box-shadow: 0 2px 0 var(--color-brand);
+}
+
+.mobile-nav a[aria-current] {
+  color: var(--color-brand-strong);
 }
 
 .nav a.is-primary {
@@ -652,6 +673,170 @@ a {
   font-weight: 700;
 }
 
+/* Experience: a timeline. One point per job, joined by a line that fades out
+   at the end. Phones open a job under its point when it is tapped; wide
+   screens show it beside the timeline on hover. */
+.exp {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.exp-list {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.exp-list::before {
+  content: "";
+  position: absolute;
+  top: var(--space-4);
+  bottom: 0;
+  left: 6px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--color-border) calc(100% - 56px), transparent);
+}
+
+.exp-row {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: var(--space-3) 0 var(--space-3) var(--space-6);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* The point: blue, ringed in white, with a hairline so the ring shows on any background. */
+.exp-dot {
+  position: absolute;
+  top: calc(var(--space-3) + 5px);
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-brand);
+  box-shadow: 0 0 0 4px var(--color-surface), 0 0 0 5px var(--color-border);
+  transition: transform var(--ease), box-shadow var(--ease);
+}
+
+.exp-row-org {
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  color: var(--color-ink-soft);
+  transition: color var(--ease);
+}
+
+.exp-row-sub {
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+
+.exp-row[aria-expanded="true"] .exp-row-org,
+.exp-row[aria-current="true"] .exp-row-org {
+  color: var(--color-ink);
+}
+
+.exp-row[aria-expanded="true"] .exp-dot {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 4px var(--color-surface), 0 0 0 8px var(--color-tint);
+}
+
+.exp-row:focus-visible {
+  outline: none;
+}
+
+.exp-row:focus-visible .exp-dot {
+  box-shadow: 0 0 0 4px var(--color-surface), var(--ring);
+}
+
+/* The job's details open under its point with a short, smooth unfold. */
+.exp-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition: grid-template-rows 240ms ease, opacity 240ms ease, visibility 0s 240ms;
+}
+
+.exp-node.is-open .exp-fold {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+  transition: grid-template-rows 240ms ease, opacity 240ms ease, visibility 0s;
+}
+
+.exp-detail {
+  min-height: 0;
+  overflow: hidden;
+  padding-left: var(--space-6);
+}
+
+.exp-node.is-open .exp-detail {
+  padding-bottom: var(--space-5);
+}
+
+.exp-where {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+
+.exp-detail h4,
+.exp-panel h4 {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.exp-panel {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .exp {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    gap: var(--space-7);
+    align-items: start;
+    max-width: none;
+  }
+
+  .exp-row:hover .exp-row-org {
+    color: var(--color-ink);
+  }
+
+  .exp-row:hover .exp-dot,
+  .exp-row[aria-current="true"] .exp-dot {
+    transform: scale(1.15);
+    box-shadow: 0 0 0 4px var(--color-surface), 0 0 0 8px var(--color-tint);
+  }
+
+  .exp-fold {
+    display: none;
+  }
+
+  /* A fixed height, so moving between jobs never changes the length of the page. */
+  .exp-panel {
+    display: block;
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-5));
+    height: calc(100vh - var(--header-h) - var(--space-7));
+    min-height: 420px;
+    overflow-y: auto;
+  }
+
+  .exp-panel:hover {
+    transform: none;
+  }
+}
+
 /* Projects and services */
 .project-card p {
   margin: var(--space-3) 0 var(--space-4);
@@ -814,6 +999,7 @@ a {
 /* Responsive */
 @media (max-width: 768px) {
   .nav { display: none; }
+  .here:not(:empty) { display: block; }
   .site-header .icon-button { display: block; }
   .section { padding: var(--space-8) 0; }
   .section-title { font-size: var(--text-2xl); }
