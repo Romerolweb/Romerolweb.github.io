@@ -13,6 +13,7 @@ One repository, two pages, two data files. `index.html` is the portfolio; `views
 |---|---|---|
 | `cv.json` | All CV content, JSON Resume v1.0.0 plus one extension | Any content change |
 | `services.json` | Cards for the Services section (array, `[]` hides it) | Offering consulting or freelance work |
+| `featured.json` | One click-to-play video embed and a list of posts, shown right after the hero (delete the file to hide it) | Featuring a video or posts |
 | `schema/resume.schema.json` | Vendored schema the validator uses | Never, unless upgrading the schema version |
 | `scripts/validate-cv.py` | Dependency-free validator | After every edit to cv.json |
 | `assets/css/tokens.css` | Colours, type scale, spacing, radii, shadows | Changing the look |
