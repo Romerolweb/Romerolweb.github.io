@@ -14,6 +14,19 @@ Each work entry may carry `categorized_highlights`, an object whose keys are rol
 }
 ```
 
+
+## Optional extension: education resources
+
+An education entry may carry `resources`, an array of links shown under it on the portfolio page (not in the printable CV):
+
+```json
+"resources": [
+  { "title": "CQUniversity promotional video for the Master of IT", "url": "https://youtu.be/8SMNwDQ84_s", "type": "Video" }
+]
+```
+
+`title` and `url` are required; `type` is a short label such as Video, Article or Certificate. Add more objects to the array to list more links.
+
 ## Field notes
 
 | Section | Keep in mind |

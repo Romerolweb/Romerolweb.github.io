@@ -295,6 +295,15 @@ function renderProjects(projects) {
         </article>`).join('');
 }
 
+/* Optional links for an entry (videos, articles, certificates): { title, url, type? }. */
+function resources(list) {
+    if (!list || !list.length) return '';
+    return `
+        <h4 class="resources-title">Videos and resources</h4>
+        <p class="resources">${list.map(item =>
+            `<span>${item.type ? `<span class="tag-small">${item.type}</span>` : ''}${link(item.url, item.title)}</span>`).join('')}</p>`;
+}
+
 function renderEducation(education) {
     byId('education-list').innerHTML = education.map(edu => `
         <article class="card entry">
@@ -302,6 +311,7 @@ function renderEducation(education) {
             <p class="org">${link(edu.url, edu.institution)}</p>
             <p class="meta">${formatRange(edu.startDate, edu.endDate)}${edu.score ? ` · ${edu.score}` : ''}</p>
             ${edu.courses ? `<ul>${edu.courses.map(c => `<li>${c}</li>`).join('')}</ul>` : ''}
+            ${resources(edu.resources)}
         </article>`).join('');
 }
 

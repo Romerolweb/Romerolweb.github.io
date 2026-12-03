@@ -26,7 +26,7 @@ Responsive resume/portfolio website built with vanilla HTML, CSS, and JavaScript
 Everything you need to change lives in two JSON files. There is no build step.
 
 1. Fork or clone this repository.
-2. Replace the contents of `cv.json` with your own data. It follows the [JSON Resume v1.0.0 schema](schema/resume.schema.json) with one extension: `work[].categorized_highlights` (see below). Leave `endDate` out for a current role.
+2. Replace the contents of `cv.json` with your own data. It follows the [JSON Resume v1.0.0 schema](schema/resume.schema.json) with two extensions: `work[].categorized_highlights` (see below) and the optional `education[].resources`, a list of `{ "title", "url", "type" }` links such as videos, shown under that entry on the portfolio page only. Leave `endDate` out for a current role.
 3. Replace `services.json` with the services you offer, or an empty array `[]` to hide the section.
 4. Replace `featured.json` with one video and a few posts you want visitors to see first, or delete the file to hide the section. The video is an embed that loads only when the visitor presses play; add `"poster": "assets/img/your-photo.jpg"` to show a still frame behind the play button.
 5. Validate: `python3 scripts/validate-cv.py` (no dependencies).

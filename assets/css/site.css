@@ -673,6 +673,24 @@ a {
   font-weight: 700;
 }
 
+/* Optional links under an entry. */
+.resources-title {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.resources {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.resources a {
+  color: var(--color-brand-strong);
+  font-weight: 600;
+}
+
 /* Experience: a timeline. One point per job, joined by a line that fades out
    at the end. Phones open a job under its point when it is tapped; wide
    screens show it beside the timeline on hover. */
