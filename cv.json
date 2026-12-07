@@ -530,15 +530,64 @@
       "startDate": "2026-04"
     },
     {
-      "name": "Lingua Verse",
-      "description": "Language learning web application using the Gemini API to provide conceptual feedback on user answers and explain underlying concepts.",
+      "name": "FINX",
+      "description": "Local-first financial-analyst CLI for Australian sole traders (Python): bank sync, rule-based tagging, tax reports, insights and dashboards, all on-device and encrypted at rest.",
       "highlights": [
-        "Integrated the Gemini API for generative feedback on user responses.",
-        "Implemented retrieval-augmented generation (RAG) style functionality to contextualise corrections."
+        "Syncs bank transactions from the Up Bank API and CSV exports, tags them with rules, and exports ATO-ready BAS (GST) workbooks.",
+        "Keeps all data on the device: SQLCipher-encrypted database with keys and API tokens in the OS keychain, and immutable snapshots for point-in-time history.",
+        "Runs descriptive, trend, anomaly, forecasting and optimisation insights (pandas, scikit-learn, statsmodels, OR-Tools) and renders self-contained Plotly dashboards.",
+        "Incremental syncs with retries (httpx, tenacity), Alembic migrations, enforced module boundaries (import-linter), and 98 tests run in GitHub Actions."
+      ],
+      "keywords": [
+        "Python",
+        "CLI",
+        "Data Analysis",
+        "Machine Learning",
+        "SQLCipher",
+        "Plotly",
+        "Privacy by Design"
+      ],
+      "roles": [
+        "Software Engineer",
+        "Data"
+      ],
+      "startDate": "2026-06"
+    },
+    {
+      "name": "Baker",
+      "description": "Python CLI that keeps one logo library as the source of truth and syncs it safely to object storage, built for PRX Vault operations.",
+      "highlights": [
+        "Terraform-style workflow: diff saves a reviewable plan, and apply runs exactly that plan after re-checking it against the live bucket.",
+        "Guards against mistakes: protected environments, backups before overwrite, content-hash comparison, parallel transfers with retries, and an audit of which catalogue records still need a logo.",
+        "Works with Supabase Storage, AWS S3 or any S3-compatible endpoint; built with Pydantic and boto3, installed via pipx, with automated tests. Turned a three-hour manual job into a 15-minute one."
+      ],
+      "keywords": [
+        "Python",
+        "CLI",
+        "Pydantic",
+        "AWS S3",
+        "Supabase Storage",
+        "Automation"
+      ],
+      "roles": [
+        "DevOps",
+        "Software Engineer"
+      ],
+      "startDate": "2026-05"
+    },
+    {
+      "name": "Lingua Verse",
+      "description": "Language-learning web app (Next.js, MongoDB) with AI grammar feedback from Gemini through Google Genkit.",
+      "highlights": [
+        "Built an AI grammar-feedback flow on Google Genkit and Gemini that returns schema-validated (Zod) feedback and alternative sentence structures.",
+        "Built quiz, category and progress APIs with an admin content builder, a Docker development environment and Vitest tests."
       ],
       "keywords": [
         "Generative AI",
         "Gemini API",
+        "Genkit",
+        "Next.js",
+        "MongoDB",
         "Education Tech"
       ]
     },
@@ -651,7 +700,11 @@
         "Vue.js",
         "Tailwind CSS",
         "Fastify",
-        "Spring Boot"
+        "Spring Boot",
+        "pandas",
+        "scikit-learn",
+        "Plotly",
+        "Genkit"
       ]
     },
     {
