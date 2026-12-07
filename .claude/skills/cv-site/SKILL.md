@@ -20,6 +20,7 @@ One repository, two pages, two data files. `index.html` is the portfolio; `views
 | `assets/css/site.css`, `assets/css/cv.css` | Portfolio and CV styles, consume the tokens | Layout changes |
 | `assets/js/cv-utils.js` | Role aliases, date formatting, role chips, shared helpers | Adding a role or alias |
 | `assets/js/site.js`, `assets/js/cv.js` | Rendering for each page | New sections or fields |
+| `llms.txt` | Pointers for AI agents to the JSON files (the pages render with JavaScript) | Changing the owner, domain or profiles |
 | `CNAME` | Custom domain for GitHub Pages | Pointing a domain at the site |
 
 Read `references/cv-json-guide.md` before writing cv.json content. It has the field-by-field contract, the `categorized_highlights` convention, and a complete worked example of a work entry.
@@ -27,7 +28,7 @@ Read `references/cv-json-guide.md` before writing cv.json content. It has the fi
 ## Setting the template up for a new person
 
 1. Replace the owner's data, not the structure. Rewrite `basics`, `work`, `education`, `skills`, `projects`, `languages`; delete `awards`, `publications`, and `certificates` if the person has none (the CV hides empty sections). Replace `services.json` or set it to `[]`.
-2. Replace `CNAME` with the new domain or delete the file. Replace the two icons in `assets/img/`. Update the name and description in the `<head>` of both HTML pages, the `<h1>` fallback in the hero, and the footer line. Grep the repository for the previous owner's name to catch stragglers.
+2. Replace `CNAME` with the new domain or delete the file. Replace the icons in `assets/img/` (`favicon.svg`, `favicon.png`, `apple-touch-icon.png`) and the links in `llms.txt`. Update the name and description in the `<head>` of both HTML pages, the `<h1>` fallback in the hero, and the footer line. Grep the repository for the previous owner's name to catch stragglers.
 3. Run `python3 scripts/validate-cv.py`. Fix every reported problem; the validator exits non-zero so it can run in CI.
 4. Preview with `python3 -m http.server 8000`, open both pages, and check the browser console is empty. Click through the role chips on both pages. Print `views/cv.html` to PDF and look at the first page: it should be full, with no half-empty page caused by a long first entry.
 5. Grep for emails, phone numbers, and secrets before the first push. The template deliberately keeps email out of cv.json and links to social profiles instead; recruiters reach people through LinkedIn, and a public email on a static site is harvested within days.

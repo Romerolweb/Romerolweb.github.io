@@ -1,0 +1,9 @@
+# Sebastian Romero Laguna
+
+> Software Engineer in Brisbane, Australia. Full-stack (TypeScript, Go, PostgreSQL), integrations, observability and AI-assisted engineering. The pages on this site are rendered from the JSON files below; read those instead of the HTML.
+
+- [CV data](https://romerolweb.github.io/cv.json): JSON Resume v1.0.0. Work entries carry `categorized_highlights` keyed by role (Software Engineer, DevOps, Leadership, Data).
+- [Services](https://romerolweb.github.io/services.json): consulting offers, each listing the work that backs it.
+- [Printable CV](https://romerolweb.github.io/views/cv.html): add `?role=DevOps` (or another role) to filter highlights.
+- [LinkedIn](https://www.linkedin.com/in/sebastian-romerol): contact goes through LinkedIn; no email is published.
+- [GitHub](https://github.com/Romerolweb)
