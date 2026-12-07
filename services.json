@@ -32,7 +32,8 @@
     "keywords": ["Python", "Go", "CLI Tools", "Automation"],
     "description": "Command-line tools that turn a manual operations job into one safe command, with a plan you review before anything changes.",
     "evidence": [
-      { "name": "PRX Vault", "detail": "Baker, a Python CLI with diff, plan and apply that cut a three-hour job to 15 minutes" },
+      { "name": "Baker", "detail": "Python CLI with diff, plan and apply for object storage, used at PRX Vault to cut a three-hour job to 15 minutes" },
+      { "name": "FINX", "detail": "local-first, encrypted financial-analyst CLI with tax reports, insights and dashboards" },
       { "name": "Platform Recipes (Continuous Delivery Pty Ltd)", "detail": "cross-platform Go CLI scanning repository dependencies; Koala desktop Markdown editor" }
     ]
   },

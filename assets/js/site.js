@@ -342,7 +342,7 @@ function renderServices(services) {
         <article class="card project-card card-link" role="button" tabindex="0" data-index="${index}">
             <h3>${service.name}</h3>
             ${tags(service.keywords)}
-            <p class="meta">Built at ${service.evidence.map(e => shortName(e.name)).join(', ')}</p>
+            <p class="meta">Backed by ${service.evidence.map(e => shortName(e.name)).join(', ')}</p>
         </article>`).join('');
     grid.querySelectorAll('.card-link').forEach(card => {
         const open = () => openModal(services[card.dataset.index], card);
