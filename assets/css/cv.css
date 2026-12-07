@@ -130,15 +130,15 @@ h3 {
   gap: var(--space-3);
 }
 
-.entry time,
-.entry .keywords {
+.entry time {
   flex-shrink: 0;
   font-size: 9.5pt;
   color: #555;
 }
 
 .entry .keywords {
-  text-align: right;
+  font-size: 9.5pt;
+  color: #555;
 }
 
 .entry .org {
@@ -175,10 +175,6 @@ li {
     flex-direction: column;
     align-items: flex-start;
     gap: 0;
-  }
-
-  .entry .keywords {
-    text-align: left;
   }
 }
 

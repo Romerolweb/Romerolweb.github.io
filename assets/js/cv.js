@@ -87,8 +87,8 @@ function populateCV(data) {
         <article class="entry">
             <header>
                 <h3>${project.name}</h3>
-                ${project.keywords ? `<span class="keywords">${project.keywords.join(', ')}</span>` : ''}
             </header>
+            ${project.keywords ? `<p class="keywords">${project.keywords.join(', ')}</p>` : ''}
             <p class="lede">${project.description}${project.url ? ` ${link(project.url, displayUrl(project.url))}` : ''}</p>
             ${project.highlights && project.highlights.length ? `<ul>${project.highlights.map(h => `<li>${h}</li>`).join('')}</ul>` : ''}
         </article>`);
