@@ -1,58 +1,48 @@
 [
   {
-    "name": "AI Integration & Workflow Automation Strategy",
-    "keywords": [
-      "AI Strategy",
-      "Business Process Automation",
-      "Technology Consulting"
-    ],
-    "description": "Strategic advisory for businesses looking to leverage Generative AI and automation. I assess your current workflows, identify high-impact opportunities for AI integration, and design a strategic roadmap for implementation. This includes selecting the right AI tools (like Copilot, Gemini, and other agentic systems), defining spec-driven development processes, and ensuring your team is equipped to build and maintain AI-powered solutions efficiently."
+    "name": "Backend APIs & Partner Integrations",
+    "keywords": ["REST APIs", "OpenAPI", "Event-Driven", "PostgreSQL"],
+    "description": "APIs and integrations that keep working when a partner misbehaves: schema-validated boundaries, idempotent writes, retries, reconciliation for missed webhooks, and a queue-backed outbox for notifications. Authorization lives in the database (row-level security), so every client gets the same rules.",
+    "evidence": [
+      { "name": "PRX Vault", "detail": "two cashback partners integrated end to end, webhook reconciliation, notification outbox (pgmq, CloudEvents)" },
+      { "name": "Let's Lyric", "detail": "catalog API rebuilt on Fastify with a generated OpenAPI contract; Go (Gin) Bible API" }
+    ]
   },
   {
-    "name": "Cloud-Native Architecture & Design",
-    "keywords": [
-      "Cloud Architecture",
-      "AWS Consulting",
-      "System Design"
-    ],
-    "description": "Architectural design for building scalable, resilient, and cost-effective applications on AWS. I work with your team to design microservices architectures, define practices for serverless computing, and create a blueprint for your cloud infrastructure aligned with your long-term business goals and security requirements."
-  },
-  {
-    "name": "Infrastructure as Code & CI/CD Pipeline Implementation",
-    "keywords": [
-      "DevOps Engineering",
-      "Cloud Infrastructure",
-      "Terraform"
-    ],
-    "description": "I build and configure cloud infrastructure and deployment pipelines using modern DevOps practices. This service includes writing Terraform code to manage AWS resources and setting up automated CI/CD workflows with GitHub Actions for reliable, repeatable deployments."
-  },
-  {
-    "name": "Custom CLI & Automation Tool Development",
-    "keywords": [
-      "Go (Golang)",
-      "CLI Tools",
-      "DevOps Automation"
-    ],
-    "description": "Development of custom command-line interface (CLI) tools and automation scripts in Go to address your team's specific challenges. Whether for automating deployments, managing infrastructure, or simplifying complex workflows, I build cross-platform tools that improve engineering efficiency."
-  },
-  {
-    "name": "REST API & Microservices Implementation",
-    "keywords": [
-      "Backend Development",
-      "Microservices",
-      "Go (Golang)",
-      "Python"
-    ],
-    "description": "Back-end development focused on building secure, well-documented REST APIs and microservices. Using Go and modern frameworks, I implement services designed for scalability and maintainability."
+    "name": "CI/CD, Infrastructure & Observability",
+    "keywords": ["GitHub Actions", "Sentry", "Terraform", "Docker"],
+    "description": "Pipelines that run only what a change touches, deployments you can repeat, and monitoring that tells you when a scheduled job stops running instead of letting it fail silently.",
+    "evidence": [
+      { "name": "PRX Vault", "detail": "path-filtered CI gates, Sentry heartbeat monitoring for every scheduled job, PostgreSQL 17 upgrade" },
+      { "name": "Let's Lyric", "detail": "GitHub Actions verify gates, Fly.io deploys with secret scanning, one-command Docker Compose stack" },
+      { "name": "Platform Recipes (Continuous Delivery Pty Ltd)", "detail": "Terraform on AWS, Azure and GCP; Kubernetes clusters with Argo CD" }
+    ]
   },
   {
     "name": "Full-Stack Web Development",
-    "keywords": [
-      "Web Development",
-      "Full-Stack",
-      "React",
-      "Go (Golang)"
-    ],
-    "description": "End-to-end web application development using modern technologies. From front-end interfaces with React and TypeScript to back-end systems in Go or Python, deployed on AWS infrastructure."
+    "keywords": ["Next.js", "React", "TypeScript", "Accessibility"],
+    "description": "Web products from the database to the interface, measured before and after: search, dashboards, uploads, real-time views and accessible components.",
+    "evidence": [
+      { "name": "PRX Vault", "detail": "member search cut to about a second, bundle and image weight reduced, accessibility pass" },
+      { "name": "Let's Lyric", "detail": "workspaces UI, real-time stage monitor over WebSockets, Bible reference parser" }
+    ]
+  },
+  {
+    "name": "CLI & Automation Tools",
+    "keywords": ["Python", "Go", "CLI Tools", "Automation"],
+    "description": "Command-line tools that turn a manual operations job into one safe command, with a plan you review before anything changes.",
+    "evidence": [
+      { "name": "PRX Vault", "detail": "Baker, a Python CLI with diff, plan and apply that cut a three-hour job to 15 minutes" },
+      { "name": "Platform Recipes (Continuous Delivery Pty Ltd)", "detail": "cross-platform Go CLI scanning repository dependencies; Koala desktop Markdown editor" }
+    ]
+  },
+  {
+    "name": "AI-Assisted Engineering Setup",
+    "keywords": ["Claude Code", "Agent Skills", "Code Review"],
+    "description": "Setting a team up to ship with AI coding agents without losing control: skills that encode the team's conventions, tools agents can run safely, and verification gates before every merge.",
+    "evidence": [
+      { "name": "PRX Vault", "detail": "Claude Code skills and pre-PR checks shared by engineers and agents" },
+      { "name": "Let's Lyric", "detail": "a data-model redesign delivered in gated waves with AI agents" }
+    ]
   }
 ]

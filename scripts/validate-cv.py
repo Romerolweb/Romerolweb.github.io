@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Validate cv.json against the vendored JSON Resume v1.0.0 schema. No dependencies.
 
+Also checks that every service in a sibling services.json names, as evidence,
+a work or project entry from cv.json.
+
 Usage: python3 scripts/validate-cv.py [path/to/cv.json]
 """
 import json
@@ -59,6 +62,16 @@ def main():
         for role, items in job.get("categorized_highlights", {}).items():
             if not isinstance(items, list) or not all(isinstance(i, str) for i in items):
                 errors.append(f"work[{job.get('name')}].categorized_highlights.{role}: must be a list of strings")
+    services_file = target.parent / "services.json"
+    if services_file.exists():
+        built = {entry["name"] for entry in data.get("work", []) + data.get("projects", [])}
+        for service in json.loads(services_file.read_text()):
+            evidence = service.get("evidence") or []
+            if not evidence:
+                errors.append(f"services.json[{service.get('name')}]: needs evidence, a work or project entry that backs it")
+            for item in evidence:
+                if item.get("name") not in built:
+                    errors.append(f"services.json[{service.get('name')}].evidence: '{item.get('name')}' is not a work or project name in {target.name}")
     if errors:
         print(f"{target.name}: {len(errors)} problem(s)")
         print("\n".join(f"  - {e}" for e in errors))

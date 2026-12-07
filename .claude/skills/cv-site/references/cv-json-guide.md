@@ -70,4 +70,4 @@ Notice what each bullet does: outcome first, a number where one exists, the tech
 
 ## services.json
 
-An array of `{ "name", "keywords": [], "description" }`. The portfolio shows the name and keywords on a card and the description in a modal. Use `[]` to hide the section.
+An array of `{ "name", "keywords": [], "description", "evidence": [{ "name", "detail" }] }`. The portfolio shows the name, keywords and a "Built at" line on a card, and the description plus the evidence in a modal. Each `evidence.name` must match a `work` or `project` name in cv.json; the validator fails a service with no evidence, because a service nothing backs is just words. Use `[]` to hide the section.

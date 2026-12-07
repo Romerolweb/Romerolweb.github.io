@@ -12,10 +12,10 @@ One repository, two pages, two data files. `index.html` is the portfolio; `views
 | Path | What it is | Touch it when |
 |---|---|---|
 | `cv.json` | All CV content, JSON Resume v1.0.0 plus one extension | Any content change |
-| `services.json` | Cards for the Services section (array, `[]` hides it) | Offering consulting or freelance work |
+| `services.json` | Cards for the Services section (array, `[]` hides it); every service cites the work or project that backs it | Offering consulting or freelance work |
 | `featured.json` | One click-to-play video embed and a list of posts, shown right after the hero (delete the file to hide it) | Featuring a video or posts |
 | `schema/resume.schema.json` | Vendored schema the validator uses | Never, unless upgrading the schema version |
-| `scripts/validate-cv.py` | Dependency-free validator | After every edit to cv.json |
+| `scripts/validate-cv.py` | Dependency-free validator for cv.json and the service evidence | After every edit to cv.json or services.json |
 | `assets/css/tokens.css` | Colours, type scale, spacing, radii, shadows | Changing the look |
 | `assets/css/site.css`, `assets/css/cv.css` | Portfolio and CV styles, consume the tokens | Layout changes |
 | `assets/js/cv-utils.js` | Role aliases, date formatting, role chips, shared helpers | Adding a role or alias |

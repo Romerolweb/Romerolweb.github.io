@@ -49,7 +49,10 @@ let modalTrigger = null;
 function openModal(service, trigger) {
     modalTrigger = trigger;
     byId('modalTitle').textContent = service.name;
-    byId('modalContent').textContent = service.description;
+    byId('modalContent').innerHTML = `
+        <p>${service.description}</p>
+        <h4>Backed by</h4>
+        <ul>${service.evidence.map(e => `<li><strong>${shortName(e.name)}</strong>: ${e.detail}</li>`).join('')}</ul>`;
     modal.classList.add('is-open');
     modal.querySelector('button').focus();
     modal.addEventListener('keydown', trapModal);
@@ -94,6 +97,11 @@ async function fetchCVData() {
 
 function link(url, text) {
     return url ? `<a href="${url}" target="_blank" rel="noopener noreferrer">${text}</a>` : text;
+}
+
+// "Platform Recipes (Continuous Delivery Pty Ltd)" reads as "Platform Recipes" on a card.
+function shortName(name) {
+    return name.replace(/\s*\(.*\)$/, '');
 }
 
 function tags(keywords) {
@@ -334,6 +342,7 @@ function renderServices(services) {
         <article class="card project-card card-link" role="button" tabindex="0" data-index="${index}">
             <h3>${service.name}</h3>
             ${tags(service.keywords)}
+            <p class="meta">Built at ${service.evidence.map(e => shortName(e.name)).join(', ')}</p>
         </article>`).join('');
     grid.querySelectorAll('.card-link').forEach(card => {
         const open = () => openModal(services[card.dataset.index], card);
