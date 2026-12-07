@@ -3,7 +3,7 @@
     "name": "Sebastian Romero Laguna",
     "label": "Software Engineer | Full-Stack, AI & Security",
     "url": "https://romerolweb.github.io",
-    "summary": "Software Engineer who ships full-stack products and makes existing systems faster, safer and easier to operate. In the current role at PRX Vault (Brisbane), cut member search from several seconds to about one, turned a three-hour manual operations job into a 15-minute one with a tool that engineers and AI agents can both run safely, and found security vulnerabilities before they reached production. Works daily with AI coding agents (Claude Code) and builds the skills, command-line tools and guardrails that keep their output reviewable, backed by benchmarks, pull-request review and written architecture decisions. Professional experience since 2017 across Colombia, the United States and Australia. Master of Information Technology (Networks and Information Security major, Artificial Intelligence minor), CQUniversity, 2025.",
+    "summary": "Software Engineer who ships full-stack products and makes existing systems faster, safer and easier to operate. In the current role at PRX Vault (Brisbane), made member search 89% faster, integrated partner APIs with reconciliation and heartbeat monitoring, turned a three-hour manual operations job into a 15-minute one with a tool that engineers and AI agents can both run safely, and found security vulnerabilities before they reached production. Works daily with AI coding agents (Claude Code) and builds the skills, command-line tools and guardrails that keep their output reviewable, backed by benchmarks, pull-request review and written architecture decisions. Professional experience since 2017 across Colombia, the United States and Australia. Master of Information Technology (Networks and Information Security major, Artificial Intelligence minor), CQUniversity, 2025.",
     "location": {
       "address": "",
       "postalCode": "",
@@ -44,37 +44,39 @@
       "position": "Software Developer (Contract)",
       "url": "https://prxvault.com",
       "startDate": "2026-01",
-      "summary": "Full-stack development on a consumer cashback and rewards platform (Next.js, TypeScript, Supabase, PostgreSQL, Deno serverless functions), plus Python automation used by both engineers and AI agents.",
+      "summary": "Full-stack development, partner integrations, observability and data architecture on a consumer cashback and rewards platform (Next.js, TypeScript, Supabase, PostgreSQL, Deno, Hono, Sentry), plus Python automation used by both engineers and AI agents.",
       "location": "Brisbane, Australia (Remote)",
       "categorized_highlights": {
         "Software Engineer": [
-          "Cut member search from 3.5–6 seconds to 0.4–1.2 seconds: traced the bottlenecks with network (HAR) analysis and AI-assisted debugging, then moved filtering to ranked PostgreSQL full-text search built on the Next.js server.",
-          "Benchmarked every performance change and documented the decisions, so improvements are measured and regressions are caught.",
-          "Designed an internal Python CLI (Pydantic) that engineers and AI agents both run safely; it matches related records across large data sets in seconds and turned a three-hour manual operations task into a 15-minute one. Applied the same approach in TypeScript to automate manual cloud work.",
-          "Built Claude Code skills and CLI automations that engineers and AI agents run through the same secure commands.",
-          "Used AI coding agents (Claude Code, Herdr) with IDE quality checks (JetBrains WebStorm) to deliver faster while keeping architecture, business requirements and code quality under human judgement.",
-          "Found security vulnerabilities through AI-assisted review and proposed fixes before they reached production, and reviewed pull requests to protect data integrity across ETL and automation workflows.",
-          "Integrated an external partner end to end with serverless functions (Deno, Hono): catalogue sync, idempotent user provisioning, transaction sync and notifications, with schema-validated boundaries (Zod) and unit tests.",
-          "Proposed CloudEvents, the CNCF open event standard, while designing events sent to a partner; the team adopted it as its standard event format.",
-          "Designed a many-to-many data model with bulk-update procedures behind the catalogue filters.",
-          "Built a content-rich detail page, hardened signup with stricter input validation, and improved accessibility across interactive components (keyboard navigation, reduced motion, automated lint checks)."
+          "Made member search 89% faster (3.5–6 seconds down to 0.4–1.2): traced requests and network timings to find serverless functions running in the US, far from the database, and moved them to a nearby region; together with architectural changes, a ranked PostgreSQL full-text search (99% smaller responses) and query optimisations.",
+          "Integrated two cashback partners end to end on serverless functions (Deno, Hono): paginated catalogue sync, idempotent user provisioning, transaction sync that fails fast on unknown states, and notifications that never block a sync, with Zod-validated boundaries and tests.",
+          "Built a reconciliation job that recovers partner webhooks that never arrived, on a daily and weekly schedule: writes are insert-if-absent, a status only moves forward, and a dry-run mode shows the changes first.",
+          "Proposed CloudEvents, the CNCF event standard, which the team adopted, and used it for an event-driven notification outbox (pgmq): delayed sends, retries, idempotency keys and dead-lettering, so one bad message never blocks a batch.",
+          "Set the architecture for 30+ serverless functions: a Hono app factory with standard error codes, a timeout-aware API client, and the same handler, service and schema layout in every function.",
+          "Designed the move to one catalogue table and one ledger in integer cents for every partner, replacing per-partner tables and a three-way balance query; backfills verify every cent per member before old tables are dropped.",
+          "Designed Baker, a Python CLI (Pydantic) that engineers and AI agents can both run safely: diff, saved plan and apply, protected environments, backups before overwrite, and no stored secrets. It matches related records across large data sets in seconds and turned a three-hour manual job into a 15-minute one.",
+          "Built Claude Code skills and a pre-PR verification script so AI coding agents and engineers follow the same conventions; used agents (Claude Code, Herdr) with IDE checks (WebStorm) while keeping architecture and requirements under human judgement.",
+          "Found security vulnerabilities through AI-assisted review and fixed them before release, and closed write paths so balances change only through server-side functions.",
+          "Improved accessibility (keyboard navigation, focus trapping, reduced motion, jsx-a11y lint), and shipped detail pages, SEO-friendly brand URLs and stricter signup validation."
         ],
         "DevOps": [
-          "Added heartbeat monitoring to every scheduled job and automatic retries to batch runs, so one upstream failure no longer stalls a run.",
-          "Automated a daily asset reconciliation job and moved graphics to object storage.",
-          "Centralised configuration behind a schema-validated accessor shared by the serverless functions.",
-          "Improved mobile performance by converting images to WebP, splitting bundles and combining concurrent data requests.",
-          "Introduced conditional CI gates and a minimum pull-request test checklist.",
-          "Retired legacy subsystems through staged, reviewed database migrations."
+          "Made every scheduled job observable: a shared Sentry Crons helper sends one heartbeat per run and creates each monitor from code, so a sync that stops raises an alert instead of failing silently; a test keeps the monitors in step with Sentry.",
+          "Reported serverless function failures to Sentry with function tags and parsed stack traces, added alerts for stuck or out-of-order transactions, and removed personal data from logs.",
+          "Automated a daily asset reconciliation into object storage, added automatic retries to batch runs, and centralised configuration behind a schema-validated accessor.",
+          "Built GitHub Actions gates that run only what a change touches behind one stable required check, plus Deno check, lint and test for serverless functions and a pull-request evidence template.",
+          "Upgraded PostgreSQL to version 17 across development, test and production, rebuilding text indexes for the new collation.",
+          "Cut first-load JavaScript by up to 15% per page (bundle analysis, code splitting) and image weight by up to 99% (WebP), and added hourly retention for sync staging data.",
+          "Retired legacy subsystems through staged, reviewed database migrations, tested with pgTAP alongside Vitest and Deno tests."
         ],
         "Leadership": [
           "Conducted a platform security audit and presented a remediation report and security roadmap to engineering leadership.",
-          "Took part in architecture decisions with other engineers before implementation, which raised code quality, reduced bugs and kept collaborative work cohesive.",
-          "Wrote Architecture Decision Records and documented processes, scripts and benchmarks so decisions stay traceable.",
-          "Delivered features in an agile team."
+          "Wrote or co-wrote 11 Architecture Decision Records (search, logo delivery, serverless design, a cross-partner brand layer, shared catalogue and ledger) and agreed designs with other engineers before implementation.",
+          "Delivered features in an agile team and documented processes, scripts and benchmarks so decisions stay traceable."
         ],
         "Data": [
-          "Analysed platform data with SQL to answer product and leadership questions, turning them into decisions on the catalogue and search."
+          "Analysed platform data with SQL to answer product and leadership questions, turning them into decisions on the catalogue and search.",
+          "Tuned PostgreSQL queries and indexes with EXPLAIN ANALYZE benchmarks (median and p25–p75), for example a feed query from 9.4 ms to 1.6 ms.",
+          "Designed a many-to-many category model with bulk-update procedures and normalised two partners' catalogues into it, skipping unchanged rows on each sync with content hashing."
         ]
       }
     },
@@ -491,24 +493,33 @@
   "projects": [
     {
       "name": "Let's Lyric",
-      "description": "Real-time collaborative worship presentation platform (Next.js, Go, Spring Boot, PostgreSQL, Redis, WebSockets). Contributing as a software engineer since April 2026.",
+      "description": "Real-time collaborative worship presentation platform built as services: Next.js web app, Fastify catalog API, Spring Boot real-time rooms, Go APIs behind an Nginx gateway, PostgreSQL and Redis. Contributing as a software engineer since April 2026.",
       "highlights": [
-        "Built the Bible module end to end: a Go (Gin) API with multi-version passage lookup, ETag caching and gzip, plus a web reference parser and version picker supporting English and Spanish book names.",
-        "Delivered the stage-monitor feature: typed layout contracts, WebSocket transport with reconciliation, a read-only stage route, and a layout editor with aspect-ratio templates.",
-        "Shipped the medley editor, song likes, a first-run onboarding wizard, and ranked song search.",
-        "Built the database side of a major data-model redesign in PostgreSQL: an additive schema, an idempotent ETL from the old model with pre-flight checks and reconciliation, invitation flows, and fail-closed ownership and deletion rules, all proven on fixture data in an in-process Postgres (PGlite) test suite.",
-        "Delivered that redesign in gated waves run with AI coding agents, with a verification gate before each merge, and maintained the repository's agent skills so agents and contributors follow the same non-destructive migration path.",
-        "Replaced the multi-step local setup with one command that starts and stops the whole stack (Docker Compose), plus a GitHub Actions gate running typecheck, lint, i18n, and tests on every pull request.",
-        "Reviewed and merged pull requests and recorded Architecture Decision Records."
+        "Rebuilt the catalog API on Fastify (TypeScript): Zod schemas drive validation, serialization and a generated OpenAPI contract, and every request runs as the signed-in user so PostgreSQL row-level security is the single authorization layer.",
+        "Designed the workspaces and teams data model (19 tables, 44 row-level security policies) and its idempotent ETL from the old model: pre-flight checks, deterministic upserts, repeat runs that change nothing, and 16 reconciliation invariants with zero violations on rollout.",
+        "Added media uploads to Cloudflare R2 with short-lived presigned URLs and server-side checks of type, size, checksum and dimensions, plus song enrichment with OpenAI embeddings.",
+        "Hardened authorization after review: fail-closed ownership checks, row locks, column-level grants and soft-delete guards in PostgreSQL, security headers at the Nginx gateway, and consent-gated analytics.",
+        "Delivered the real-time stage monitor across the Spring Boot (Java) rooms service and the web client: Redis-backed layouts with optimistic versioning over STOMP WebSockets, with reconciliation of incoming updates.",
+        "Built the Bible module: moved the Go API to Gin with Swagger, multi-version passage lookup and content-based ETags, plus a web reference parser for English and Spanish book names.",
+        "Built the workspaces UI on a generated OpenAPI client (workspace switcher, teams, setlists, invitations, live rooms); earlier shipped the medley editor, song likes, onboarding and ranked song search.",
+        "Automated delivery: GitHub Actions gates (lint, typecheck, tests against real migrations in PGlite, OpenAPI check), Fly.io deploys with secret scanning (gitleaks), a one-command local stack (Docker Compose, LocalStack, Mailpit), and a phased rollout script for migrations and ETL.",
+        "Delivered the redesign in gated waves with AI coding agents and a verification gate before each merge; maintained the agent skills, recorded ADRs and reviewed pull requests."
       ],
       "keywords": [
-        "Go",
-        "Next.js",
         "TypeScript",
+        "Go",
+        "Java",
+        "Fastify",
+        "Spring Boot",
+        "Next.js",
         "PostgreSQL",
+        "Row Level Security",
         "ETL",
         "WebSockets",
         "Redis",
+        "OpenAPI",
+        "Cloudflare R2",
+        "Fly.io",
         "Docker",
         "GitHub Actions"
       ],
@@ -606,7 +617,8 @@
         "SQL",
         "PHP",
         "HTML",
-        "CSS"
+        "CSS",
+        "Java"
       ]
     },
     {
@@ -637,7 +649,9 @@
         "Vitest",
         "Laravel",
         "Vue.js",
-        "Tailwind CSS"
+        "Tailwind CSS",
+        "Fastify",
+        "Spring Boot"
       ]
     },
     {
@@ -650,11 +664,14 @@
         "GitHub Actions",
         "CI/CD",
         "Supabase",
-        "PostgreSQL (Full-Text Search, RLS, pg_cron)",
+        "PostgreSQL (Full-Text Search, RLS, pg_cron, pgmq)",
         "Redis",
         "Azure",
         "GCP",
-        "Sentry"
+        "Sentry (Error Tracking, Cron Heartbeats)",
+        "Vercel",
+        "Fly.io",
+        "Cloudflare R2"
       ]
     },
     {
@@ -676,15 +693,18 @@
       "keywords": [
         "REST APIs",
         "WebSockets",
-        "CloudEvents",
-        "Automated Testing",
+        "Event-Driven Architecture (Outbox, CloudEvents)",
+        "Automated Testing (Vitest, pgTAP, PGlite)",
         "Code Review",
         "Performance Benchmarking (HAR Analysis)",
         "Architecture Decision Records (ADRs)",
         "Data Analysis",
         "ETL",
         "Agile",
-        "Scrum"
+        "Scrum",
+        "API Integrations (Idempotency, Reconciliation)",
+        "OpenAPI",
+        "Observability"
       ]
     },
     {
@@ -713,6 +733,6 @@
   "meta": {
     "canonical": "https://github.com/jsonresume/resume-schema/blob/v1.0.0/schema.json",
     "version": "v1.0.0",
-    "lastModified": "2026-11-26"
+    "lastModified": "2026-12-07"
   }
 }
