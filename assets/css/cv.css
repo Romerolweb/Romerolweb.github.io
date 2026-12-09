@@ -191,8 +191,9 @@ li {
     background: #fff;
   }
 
-  .toolbar {
-    display: none;
+  .toolbar,
+  [data-signal-widget] {
+    display: none !important;
   }
 
   .cv {
