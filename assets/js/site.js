@@ -133,7 +133,7 @@ function renderCV() {
     renderSkills(data.skills);
     renderEducation(data);
     renderLanguages(data.languages);
-    renderServices(data.services);
+    renderServices(data.services, profiles);
     renderClosing(data.work, profiles);
 }
 
@@ -195,7 +195,7 @@ function tile(item, index, kind, text) {
             <h3><button type="button" class="tile-open" data-${kind}="${index}">${esc(item.name)}</button></h3>
             <p>${text}</p>
             ${tags(more > 0 ? [...shown, `+${more}`] : shown)}
-            <span class="cue" style="--i:${index}" aria-hidden="true"></span>
+            <span class="tile-cta" aria-hidden="true"><i class="cue" style="--i:${index}"></i>See the details</span>
         </article>`;
 }
 
@@ -303,7 +303,8 @@ function renderLanguages(languages) {
         `<span class="tag tag-fact">${esc(lang.language)}: ${esc(lang.fluency)}</span>`).join('');
 }
 
-function renderServices(services) {
+function renderServices(services, profiles) {
+    const contact = (profiles.find(p => p.network === 'LinkedIn') || profiles[0] || {}).url;
     const grid = byId('services-grid');
     grid.innerHTML = services.map((service, i) => tile(service, i, 'service',
         `Backed by ${esc(service.evidence.map(e => shortName(e.name)).join(', '))}`)).join('');
@@ -318,7 +319,8 @@ function renderServices(services) {
             <h3>Backed by</h3>
             <ul class="rail">${service.evidence.map(e =>
                 `<li><strong>${esc(shortName(e.name))}</strong>: ${esc(e.detail)}</li>`).join('')}</ul>
-            ${tags(service.keywords)}`);
+            ${tags(service.keywords)}
+            ${contact ? `<p>${link(contact, 'Ask me about this service on LinkedIn', 'btn btn-solid')}</p>` : ''}`);
     });
 }
 

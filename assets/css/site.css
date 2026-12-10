@@ -654,7 +654,7 @@ button:hover > .play {
   grid-template-rows: auto auto 1fr;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-3) var(--space-5);
-  transition: transform var(--ease);
+  transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease);
 }
 
 .tile > :not(.figure) {
@@ -692,13 +692,49 @@ button:hover > .play {
   outline-offset: 3px;
 }
 
-.tile:hover {
-  transform: translateY(-3px);
+/* The whole card is the button, so it says so twice: a solid pill that names what the click does,
+   which a phone shows too, and a lift into the glow under a pointer. */
+.tile-cta {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: var(--space-2);
+  padding: 9px 18px 9px 14px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: var(--color-surface);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: background var(--ease);
+}
+
+.tile-cta .cue {
+  position: relative;
+  inset: auto;
+  width: 10px;
+  height: 10px;
+  border: 0;
+  background: var(--color-brand);
+}
+
+@media (hover: hover) {
+  .tile:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-brand-strong);
+    box-shadow: 0 0 0 1px var(--color-brand-strong), 0 24px 48px -22px var(--color-brand);
+  }
+
+  .tile:hover .tile-cta {
+    background: var(--color-brand-strong);
+  }
 }
 
 /* The mark that says "this opens": a ringed node, like the ones in the graphs.
-   Its halo breathes (see Motion) and the node fills when the pointer is over its card. */
+   Its halo breathes (see Motion) and the node fills when the pointer is over its link.
+   It never takes the click itself; that belongs to the card or link under it. */
 .cue {
+  pointer-events: none;
   position: absolute;
   top: var(--space-5);
   right: var(--space-5);
@@ -721,7 +757,7 @@ button:hover > .play {
 }
 
 @media (hover: hover) {
-  :hover > .cue {
+  .strip:hover > .cue {
     background: var(--color-brand);
   }
 }
