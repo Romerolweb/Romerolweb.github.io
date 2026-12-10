@@ -3,7 +3,12 @@
     "name": "Sebastian Romero Laguna",
     "label": "Software Engineer | Full-Stack, AI & Security",
     "url": "https://romerolweb.github.io",
-    "summary": "Software Engineer who ships full-stack products and makes existing systems faster, safer and easier to operate. In the current role at PRX Vault (Brisbane), made member search 89% faster, integrated partner APIs with reconciliation and heartbeat monitoring, turned a three-hour manual operations job into a 15-minute one with a tool that engineers and AI agents can both run safely, and found security vulnerabilities before they reached production. Works daily with AI coding agents (Claude Code) and builds the skills, command-line tools and guardrails that keep their output reviewable, backed by benchmarks, pull-request review and written architecture decisions. Professional experience since 2017 across Colombia, the United States and Australia. Master of Information Technology (Networks and Information Security major, Artificial Intelligence minor), CQUniversity, 2025.",
+    "summary": "Software Engineer who ships full-stack products and makes existing systems faster, safer and easier to operate.\nIn the current role at PRX Vault (Brisbane), made member search 89% faster, integrated partner APIs with reconciliation and heartbeat monitoring, turned a three-hour manual operations job into a 15-minute one with a tool that engineers and AI agents can both run safely, and found security vulnerabilities before they reached production.\nWorks daily with AI coding agents (Claude Code) and builds the skills, command-line tools and guardrails that keep their output reviewable, backed by benchmarks, pull-request review and written architecture decisions. Professional experience since 2017 across Colombia, the United States and Australia. Master of Information Technology (Networks and Information Security major, Artificial Intelligence minor), CQUniversity, 2025.",
+    "facts": [
+      "Claude Code",
+      "search 89% faster",
+      "since 2017"
+    ],
     "location": {
       "address": "",
       "postalCode": "",
@@ -15,26 +20,22 @@
       {
         "network": "LinkedIn",
         "username": "sebastian-romerol",
-        "url": "https://www.linkedin.com/in/sebastian-romerol",
-        "icon": "fab fa-linkedin"
+        "url": "https://www.linkedin.com/in/sebastian-romerol"
       },
       {
         "network": "GitHub",
         "username": "Romerolweb",
-        "url": "https://github.com/Romerolweb",
-        "icon": "fab fa-github"
+        "url": "https://github.com/Romerolweb"
       },
       {
         "network": "Portfolio",
         "username": "romerolweb.github.io",
-        "url": "https://romerolweb.github.io",
-        "icon": "fas fa-globe"
+        "url": "https://romerolweb.github.io"
       },
       {
         "network": "Medium",
         "username": "sebastianromerolaguna",
-        "url": "https://medium.com/@sebastianromerolaguna",
-        "icon": "fab fa-medium"
+        "url": "https://medium.com/@sebastianromerolaguna"
       }
     ]
   },
@@ -346,9 +347,11 @@
       ],
       "resources": [
         {
-          "title": "CQUniversity promotional video for the Master of IT",
+          "title": "Study a Master of Information Technology – Testimonial from Sebastian Laguna",
           "url": "https://youtu.be/8SMNwDQ84_s",
-          "type": "Video"
+          "type": "Video",
+          "credit": "CQUniversity",
+          "poster": "assets/img/education-cqu.jpg"
         }
       ]
     },
@@ -527,7 +530,11 @@
       "roles": [
         "Software Engineer"
       ],
-      "startDate": "2026-04"
+      "startDate": "2026-04",
+      "graph": {
+        "layers": [["Next.js web"], ["Nginx gateway"], ["Fastify catalog", "Spring rooms", "Go Bible API"], ["PostgreSQL", "Redis"]],
+        "edges": [["Next.js web", "Nginx gateway"], ["Nginx gateway", "Fastify catalog"], ["Nginx gateway", "Spring rooms"], ["Nginx gateway", "Go Bible API"], ["Fastify catalog", "PostgreSQL"], ["Spring rooms", "Redis"]]
+      }
     },
     {
       "name": "FINX",
@@ -551,7 +558,11 @@
         "Software Engineer",
         "Data"
       ],
-      "startDate": "2026-06"
+      "startDate": "2026-06",
+      "graph": {
+        "layers": [["Up Bank API", "CSV exports"], ["Sync and tag"], ["Encrypted DB"], ["Insights", "BAS workbook", "Dashboards"]],
+        "edges": [["Up Bank API", "Sync and tag"], ["CSV exports", "Sync and tag"], ["Sync and tag", "Encrypted DB"], ["Encrypted DB", "Insights"], ["Encrypted DB", "BAS workbook"], ["Encrypted DB", "Dashboards"]]
+      }
     },
     {
       "name": "Baker",
@@ -573,7 +584,11 @@
         "DevOps",
         "Software Engineer"
       ],
-      "startDate": "2026-05"
+      "startDate": "2026-05",
+      "graph": {
+        "layers": [["Logo library", "Live bucket"], ["diff"], ["Saved plan"], ["apply"], ["Backup", "Bucket"]],
+        "edges": [["Logo library", "diff"], ["Live bucket", "diff"], ["diff", "Saved plan"], ["Saved plan", "apply"], ["apply", "Backup"], ["apply", "Bucket"]]
+      }
     },
     {
       "name": "Lingua Verse",
@@ -589,7 +604,11 @@
         "Next.js",
         "MongoDB",
         "Education Tech"
-      ]
+      ],
+      "graph": {
+        "layers": [["Learner"], ["Next.js app"], ["Genkit flow", "MongoDB"], ["Gemini"]],
+        "edges": [["Learner", "Next.js app"], ["Next.js app", "Genkit flow"], ["Next.js app", "MongoDB"], ["Genkit flow", "Gemini"]]
+      }
     },
     {
       "name": "Bakery Invoice Generator",
@@ -606,7 +625,11 @@
         "SQLite",
         "Tailwind CSS"
       ],
-      "url": "https://github.com/Romerolweb/bakery-invoice-generator"
+      "url": "https://github.com/Romerolweb/bakery-invoice-generator",
+      "graph": {
+        "layers": [["Small business"], ["Next.js app"], ["SQLite", "Invoice"]],
+        "edges": [["Small business", "Next.js app"], ["Next.js app", "SQLite"], ["Next.js app", "Invoice"]]
+      }
     },
     {
       "name": "Hyperparameter Optimisation of CNN",
@@ -622,7 +645,11 @@
         "Grid Search",
         "Deep Learning"
       ],
-      "url": "https://github.com/Python-Neiva/PSOImplementationInCNN"
+      "url": "https://github.com/Python-Neiva/PSOImplementationInCNN",
+      "graph": {
+        "layers": [["PSO", "Grid search", "Random search"], ["Hyperparameters"], ["CNN"], ["Metrics"]],
+        "edges": [["PSO", "Hyperparameters"], ["Grid search", "Hyperparameters"], ["Random search", "Hyperparameters"], ["Hyperparameters", "CNN"], ["CNN", "Metrics"]]
+      }
     },
     {
       "name": "Evolution Strategy Project",
@@ -636,7 +663,11 @@
         "Optimisation",
         "Algorithms"
       ],
-      "url": "https://github.com/Python-Neiva/COIT29224-EvolutionStrategy"
+      "url": "https://github.com/Python-Neiva/COIT29224-EvolutionStrategy",
+      "graph": {
+        "layers": [["Population"], ["Mutate"], ["Evaluate"], ["Select"]],
+        "edges": [["Population", "Mutate"], ["Mutate", "Evaluate"], ["Evaluate", "Select"], ["Select", "Population"]]
+      }
     },
     {
       "name": "IoT Classroom Moisture Sensors System",
@@ -652,7 +683,11 @@
         "Sensors",
         "Security"
       ],
-      "url": "https://github.com/NEO-Software-Development/IoT-classroom-Moisture-sensors-system"
+      "url": "https://github.com/NEO-Software-Development/IoT-classroom-Moisture-sensors-system",
+      "graph": {
+        "layers": [["Rockhampton", "Brisbane", "Melbourne", "Sydney"], ["Cloud broker"], ["Students"]],
+        "edges": [["Rockhampton", "Cloud broker"], ["Brisbane", "Cloud broker"], ["Melbourne", "Cloud broker"], ["Sydney", "Cloud broker"], ["Cloud broker", "Students"]]
+      }
     }
   ],
   "skills": [
@@ -786,6 +821,6 @@
   "meta": {
     "canonical": "https://github.com/jsonresume/resume-schema/blob/v1.0.0/schema.json",
     "version": "v1.0.0",
-    "lastModified": "2026-12-07"
+    "lastModified": "2026-12-10"
   }
 }

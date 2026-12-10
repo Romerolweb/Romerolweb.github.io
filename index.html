@@ -7,172 +7,169 @@
     <title>Sebastian Romero Laguna - Software Engineer</title>
     <meta name="description" content="Software Engineer | Full-Stack, AI &amp; Security. Portfolio and CV of Sebastian Romero Laguna, Brisbane, Australia." />
     <link rel="canonical" href="https://romerolweb.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://romerolweb.github.io/" />
+    <meta property="og:title" content="Sebastian Romero Laguna - Software Engineer" />
+    <meta property="og:description" content="Full-Stack, AI &amp; Security. Portfolio and CV, Brisbane, Australia." />
+    <meta property="og:image" content="https://romerolweb.github.io/assets/img/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#b7410e" />
     <link rel="icon" href="assets/img/favicon.png" sizes="32x32" />
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
     <link rel="alternate" type="application/json" href="cv.json" title="CV as JSON Resume" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-      integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0"
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
+    <link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/tokens.css" />
     <link rel="stylesheet" href="assets/css/site.css" />
-    
   </head>
   <body>
     <noscript><p class="container">This page needs JavaScript. The full CV is available as <a href="cv.json">JSON Resume data</a>.</p></noscript>
     <header class="site-header">
       <div class="container">
-        <a class="logo" href="#" aria-label="Sebastian Romero Laguna, home">Sebastian</a>
+        <a class="logo" href="#" aria-label="Sebastian Romero Laguna, home">
+          <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><path d="M21 49V15h13l9 9-9 9H21m11 0 12 16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g fill="var(--color-surface)" stroke="currentColor" stroke-width="4"><circle cx="21" cy="15" r="5"/><circle cx="43" cy="24" r="5"/><circle cx="21" cy="49" r="5"/><circle cx="44" cy="49" r="5"/></g></svg>
+          Sebastian
+        </a>
         <span id="here" class="here" aria-hidden="true"></span>
         <nav class="nav" aria-label="Main navigation">
           <a href="#about">About</a>
-          <a href="#skills">Skills</a>
           <a href="#experience">Experience</a>
           <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
           <a href="#education">Education</a>
           <a href="#services">Services</a>
           <a href="#contact">Contact</a>
-          <a href="views/cv.html" class="is-primary" data-role-link>CV ↗</a>
         </nav>
-        <button id="nav-toggle" class="icon-button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
-          <i class="fa-solid fa-bars" aria-hidden="true"></i>
-        </button>
+        <a href="views/cv.html" class="btn btn-small" data-role-link>CV</a>
+        <button id="menu-open" class="btn btn-small menu-button" aria-haspopup="dialog">Menu</button>
       </div>
+      <div class="progress" aria-hidden="true"></div>
     </header>
 
-    <div id="mobile-nav" class="mobile-nav" role="dialog" aria-modal="true" aria-label="Navigation menu">
-      <button id="mobile-nav-close" class="icon-button" aria-label="Close navigation menu">
-        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-      </button>
+    <dialog id="menu" class="menu" aria-label="Navigation menu">
+      <button class="btn btn-small" data-close>Close</button>
       <a href="#about">About</a>
-      <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
       <a href="#education">Education</a>
       <a href="#services">Services</a>
       <a href="#contact">Contact</a>
-      <a href="views/cv.html" class="is-primary" data-role-link>View full CV ↗</a>
-    </div>
+      <a href="views/cv.html" data-role-link>View full CV</a>
+    </dialog>
 
     <main>
       <section class="hero" aria-labelledby="hero-title">
-        <canvas id="hero-canvas" aria-hidden="true"></canvas>
-        <div class="hero-panel">
-          <h1 id="hero-title" class="hero-name">Sebastian Romero Laguna</h1>
-          <p class="hero-label">Software Engineer | Full-Stack, AI &amp; Security</p>
-          <p class="hero-ticker"><span id="active-word">Full-Stack · AI · Security</span></p>
-          <div class="hero-actions">
-            <a href="views/cv.html" class="btn btn-primary" data-role-link>
-              <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
-              View full CV
-            </a>
-            <a href="#in-action" id="hero-video-link" class="btn btn-ghost" hidden>
-              <i class="fa-solid fa-play" aria-hidden="true"></i>
-              Watch a short video
-            </a>
-          </div>
-          <div class="social-links"></div>
-        </div>
-      </section>
-
-      <section id="in-action" class="section section-alt featured" aria-labelledby="featured-title" hidden>
-        <div class="container">
-          <h2 id="featured-title" class="section-title"></h2>
-          <div class="featured-layout">
-            <figure class="featured-video">
-              <div id="featured-frame" class="featured-frame"></div>
-              <figcaption id="featured-caption"></figcaption>
-            </figure>
-            <ul id="featured-posts" class="featured-posts"></ul>
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="container hero-grid">
+          <button id="hero-video" class="hero-video" hidden></button>
+          <div class="hero-copy">
+            <h1 id="hero-title" class="hero-name">Sebastian Romero Laguna</h1>
+            <p class="hero-label">Software Engineer | Full-Stack, AI &amp; Security</p>
+            <div id="hero-actions" class="btn-row">
+              <a href="views/cv.html" class="btn btn-solid" data-role-link>View full CV</a>
+            </div>
           </div>
         </div>
       </section>
 
       <section id="about" class="section">
-        <div class="container">
-          <h2 class="section-title">About me</h2>
-          <div class="card about"></div>
-        </div>
-      </section>
-
-      <section id="skills" class="section section-alt">
-        <div class="container">
-          <h2 class="section-title">Skills &amp; technologies</h2>
-          <div id="skills-grid" class="grid"></div>
+        <div class="container about">
+          <div>
+            <h2 class="title">Profile</h2>
+            <div id="facts" class="btn-row"></div>
+            <div id="summary" class="summary"></div>
+          </div>
+          <aside id="posts" class="strips" hidden></aside>
         </div>
       </section>
 
       <section id="experience" class="section">
         <div class="container">
-          <h2 class="section-title">Professional experience</h2>
-          <div id="role-filters" class="chip-row" aria-label="Filter highlights by role"></div>
-          <div class="exp">
-            <ol id="experience-list" class="exp-list"></ol>
-            <section id="experience-panel" class="card entry exp-panel" aria-label="Job details"></section>
-          </div>
+          <h2 class="title">Experience</h2>
+          <div id="role-filters" class="btn-row" aria-label="Filter highlights by role"></div>
+          <div id="experience-list" class="jobs"></div>
         </div>
       </section>
 
-      <section id="projects" class="section section-alt">
+      <section id="projects" class="section section-tint">
         <div class="container">
-          <h2 class="section-title">Featured projects</h2>
+          <h2 class="title">Projects</h2>
+          <p class="section-note">Each card is drawn from how the project is wired. Open one for the detail.</p>
           <div id="projects-grid" class="grid"></div>
         </div>
       </section>
 
-      <section id="education" class="section">
-        <div class="container">
-          <h2 class="section-title">Education</h2>
-          <div id="education-list" class="stack"></div>
-
-          <h3 class="subsection-title">Languages</h3>
-          <div id="language-pills" class="pill-row"></div>
-
-          <h3 class="subsection-title">Certifications &amp; professional development</h3>
-          <div id="cert-grid" class="cert-grid"></div>
+      <section id="skills" class="section">
+        <div class="container split">
+          <div class="split-fixed">
+            <h2 class="title">Skills</h2>
+            <ol id="skills-rail" class="rail"></ol>
+          </div>
+          <div id="skills-list" class="skills"></div>
         </div>
       </section>
 
-      <section id="services" class="section section-alt">
+      <section id="education" class="section section-tint">
+        <div class="container split">
+          <div class="split-fixed">
+            <h2 class="title">Education</h2>
+            <figure id="education-video" class="video" hidden></figure>
+          </div>
+          <div>
+            <div id="education-list" class="stack"></div>
+            <h3 class="subtitle">Awards and research</h3>
+            <div id="awards-list" class="stack"></div>
+            <h3 class="subtitle">Certifications</h3>
+            <ul id="cert-list" class="certs"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="languages" aria-labelledby="languages-title">
         <div class="container">
-          <h2 class="section-title">Services</h2>
+          <h2 id="languages-title" class="languages-line">
+            <span>I work in</span>
+            <span class="reel-window"><span id="languages-reel" class="reel"></span></span>
+          </h2>
+          <div id="languages-levels" class="btn-row"></div>
+        </div>
+      </section>
+
+      <section id="services" class="section">
+        <div class="container">
+          <h2 class="title">Services</h2>
+          <p class="section-note">Every service names the work that backs it. Open a card to see the evidence.</p>
           <div id="services-grid" class="grid"></div>
         </div>
       </section>
 
-      <section id="contact" class="section contact">
+      <section id="contact" class="closing" aria-labelledby="closing-title">
         <div class="container">
-          <h2 class="section-title">Get in touch</h2>
-          <div class="contact-card"></div>
-          <div class="social-links on-light"></div>
+          <h2 id="closing-title" class="closing-title">One node is still open.</h2>
+          <p class="closing-text">Every lit node is a team I have shipped with. The last one has no name yet.</p>
+          <div id="career-graph" class="career"></div>
+          <div id="closing-actions" class="btn-row"></div>
         </div>
       </section>
     </main>
 
-    <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-panel">
-        <button id="modal-close" class="icon-button" aria-label="Close service detail">
-          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-        </button>
-        <h3 id="modalTitle"></h3>
-        <div id="modalContent"></div>
-      </div>
-    </div>
+    <dialog id="sheet" class="sheet" aria-labelledby="sheet-title">
+      <button class="btn btn-small" data-close>Close</button>
+      <div id="sheet-body"></div>
+    </dialog>
 
     <footer class="site-footer">
       <div class="container">
-        <p>&copy; <span id="current-year"></span> Sebastian Romero Laguna. All rights reserved.</p>
+        <p>&copy; <span id="current-year"></span> Sebastian Romero Laguna</p>
         <p>Brisbane, QLD, Australia</p>
       </div>
     </footer>
 
     <script src="assets/js/cv-utils.js"></script>
     <script src="assets/js/site.js"></script>
-    <script src="assets/js/hero-animation.js"></script>
     <script src="assets/js/signal-widget.js"></script>
   </body>
 </html>

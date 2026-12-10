@@ -11,12 +11,12 @@ One repository, two pages, two data files. `index.html` is the portfolio; `views
 
 | Path | What it is | Touch it when |
 |---|---|---|
-| `cv.json` | All CV content, JSON Resume v1.0.0 plus one extension | Any content change |
+| `cv.json` | All CV content, JSON Resume v1.0.0 plus a few optional extensions | Any content change |
 | `services.json` | Cards for the Services section (array, `[]` hides it); every service cites the work or project that backs it | Offering consulting or freelance work |
-| `featured.json` | One click-to-play video embed and a list of posts, shown right after the hero (delete the file to hide it) | Featuring a video or posts |
+| `featured.json` | One click-to-play video embed, shown in the hero as a portrait card, and a list of posts shown in the profile (delete the file to hide them) | Featuring a video or posts |
 | `schema/resume.schema.json` | Vendored schema the validator uses | Never, unless upgrading the schema version |
-| `scripts/validate-cv.py` | Dependency-free validator for cv.json and the service evidence | After every edit to cv.json or services.json |
-| `assets/css/tokens.css` | Colours, type scale, spacing, radii, shadows | Changing the look |
+| `scripts/validate-cv.py` | Dependency-free validator for cv.json, the service evidence and the graphs | After every edit to cv.json or services.json |
+| `assets/css/tokens.css` | Fonts, colours, type scale, spacing, radii | Changing the look |
 | `assets/css/site.css`, `assets/css/cv.css` | Portfolio and CV styles, consume the tokens | Layout changes |
 | `assets/js/cv-utils.js` | Role aliases, date formatting, role chips, shared helpers | Adding a role or alias |
 | `assets/js/site.js`, `assets/js/cv.js` | Rendering for each page | New sections or fields |
@@ -28,7 +28,7 @@ Read `references/cv-json-guide.md` before writing cv.json content. It has the fi
 ## Setting the template up for a new person
 
 1. Replace the owner's data, not the structure. Rewrite `basics`, `work`, `education`, `skills`, `projects`, `languages`; delete `awards`, `publications`, and `certificates` if the person has none (the CV hides empty sections). Replace `services.json` or set it to `[]`.
-2. Replace `CNAME` with the new domain or delete the file. Replace the icons in `assets/img/` (`favicon.svg`, `favicon.png`, `apple-touch-icon.png`) and the links in `llms.txt`. Update the name and description in the `<head>` of both HTML pages, the `<h1>` fallback in the hero, and the footer line. Grep the repository for the previous owner's name to catch stragglers.
+2. Replace `CNAME` with the new domain or delete the file. Replace the icons in `assets/img/` (`favicon.svg`, `favicon.png`, `apple-touch-icon.png`), the social card `assets/img/og.jpg` and the links in `llms.txt`. Update the name and description in the `<head>` of both HTML pages, the `<h1>` fallback in the hero, and the footer line. Grep the repository for the previous owner's name to catch stragglers.
 3. Run `python3 scripts/validate-cv.py`. Fix every reported problem; the validator exits non-zero so it can run in CI.
 4. Preview with `python3 -m http.server 8000`, open both pages, and check the browser console is empty. Click through the role chips on both pages. Print `views/cv.html` to PDF and look at the first page: it should be full, with no half-empty page caused by a long first entry.
 5. Grep for emails, phone numbers, and secrets before the first push. The template deliberately keeps email out of cv.json and links to social profiles instead; recruiters reach people through LinkedIn, and a public email on a static site is harvested within days.
@@ -53,11 +53,11 @@ The CV view exists so that an applicant tracking system, an OCR pass, or a recru
 
 ## Changing the look
 
-Edit `assets/css/tokens.css` first. Brand colour, accent, neutrals, type scale, and spacing are all tokens, and the hero animation reads `--color-brand` and `--color-accent` at runtime. Only reach for `site.css` when a component needs a new shape. Do not reintroduce a CSS framework CDN; the template dropped it on purpose (see `docs/ADR/001-drop-tailwind-cdn-for-css-tokens.md`).
+Edit `assets/css/tokens.css` first. Fonts, brand colours, neutrals, type scale, and spacing are all tokens. `--color-brand` is for fills and lines only; text on a light surface uses `--color-brand-strong`, which keeps a 4.5:1 contrast. Only reach for `site.css` when a component needs a new shape. Motion tied to scrolling lives in one block at the end of `site.css`, behind `prefers-reduced-motion` and an `@supports` check, so the page must read the same with that block removed. Do not reintroduce a CSS framework CDN; the template dropped it on purpose (see `docs/ADR/001-drop-tailwind-cdn-for-css-tokens.md`).
 
 ## Before you say it is done
 
 - `python3 scripts/validate-cv.py` passes.
-- Both pages load with an empty console; the role chips, the mobile menu, and the services modal work.
+- Both pages load with an empty console; the role chips, the mobile menu, and the project and service sheets work (they open on click, close on Escape and on a click outside).
 - The printed CV starts on a full first page and no entry heading is orphaned at the bottom of a page.
 - No personal email, phone number, or secret is in the repository or its history.

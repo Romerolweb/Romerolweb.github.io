@@ -2,7 +2,8 @@
 """Validate cv.json against the vendored JSON Resume v1.0.0 schema. No dependencies.
 
 Also checks that every service in a sibling services.json names, as evidence,
-a work or project entry from cv.json.
+a work or project entry from cv.json, and that every `graph` on a project or
+service only joins labels it declares.
 
 Usage: python3 scripts/validate-cv.py [path/to/cv.json]
 """
@@ -52,6 +53,22 @@ def validate(value, schema, root, path, errors):
             validate(item, schema["items"], root, f"{path}[{index}]", errors)
 
 
+def check_graph(graph, where, errors):
+    """A graph is {layers: [[label, ...], ...], edges: [[from, to], ...]}; every edge must join two labels."""
+    if graph is None:
+        return
+    layers, edges = graph.get("layers"), graph.get("edges", [])
+    if not isinstance(layers, list) or not all(isinstance(layer, list) and layer for layer in layers):
+        errors.append(f"{where}.graph.layers: must be a list of non-empty lists of labels")
+        return
+    labels = [label for layer in layers for label in layer]
+    if len(labels) != len(set(labels)):
+        errors.append(f"{where}.graph.layers: labels must be unique")
+    for edge in edges:
+        if not isinstance(edge, list) or len(edge) != 2 or any(end not in labels for end in edge):
+            errors.append(f"{where}.graph.edges: {edge!r} must join two labels from layers")
+
+
 def main():
     target = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "cv.json"
     schema = json.loads((ROOT / "schema" / "resume.schema.json").read_text())
@@ -62,10 +79,13 @@ def main():
         for role, items in job.get("categorized_highlights", {}).items():
             if not isinstance(items, list) or not all(isinstance(i, str) for i in items):
                 errors.append(f"work[{job.get('name')}].categorized_highlights.{role}: must be a list of strings")
+    for project in data.get("projects", []):
+        check_graph(project.get("graph"), f"projects[{project.get('name')}]", errors)
     services_file = target.parent / "services.json"
     if services_file.exists():
         built = {entry["name"] for entry in data.get("work", []) + data.get("projects", [])}
         for service in json.loads(services_file.read_text()):
+            check_graph(service.get("graph"), f"services.json[{service.get('name')}]", errors)
             evidence = service.get("evidence") or []
             if not evidence:
                 errors.append(f"services.json[{service.get('name')}]: needs evidence, a work or project entry that backs it")

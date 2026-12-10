@@ -6,7 +6,11 @@
     "evidence": [
       { "name": "PRX Vault", "detail": "two cashback partners integrated end to end, webhook reconciliation, notification outbox (pgmq, CloudEvents)" },
       { "name": "Let's Lyric", "detail": "catalog API rebuilt on Fastify with a generated OpenAPI contract; Go (Gin) Bible API" }
-    ]
+    ],
+    "graph": {
+      "layers": [["Partner"], ["Webhook", "Reconcile"], ["Idempotent write"], ["PostgreSQL", "Outbox"]],
+      "edges": [["Partner", "Webhook"], ["Partner", "Reconcile"], ["Webhook", "Idempotent write"], ["Reconcile", "Idempotent write"], ["Idempotent write", "PostgreSQL"], ["Idempotent write", "Outbox"]]
+    }
   },
   {
     "name": "CI/CD, Infrastructure & Observability",
@@ -16,7 +20,11 @@
       { "name": "PRX Vault", "detail": "path-filtered CI gates, Sentry heartbeat monitoring for every scheduled job, PostgreSQL 17 upgrade" },
       { "name": "Let's Lyric", "detail": "GitHub Actions verify gates, Fly.io deploys with secret scanning, one-command Docker Compose stack" },
       { "name": "Platform Recipes (Continuous Delivery Pty Ltd)", "detail": "Terraform on AWS, Azure and GCP; Kubernetes clusters with Argo CD" }
-    ]
+    ],
+    "graph": {
+      "layers": [["Commit"], ["CI gates"], ["Deploy"], ["Heartbeat", "Alert"]],
+      "edges": [["Commit", "CI gates"], ["CI gates", "Deploy"], ["Deploy", "Heartbeat"], ["Heartbeat", "Alert"]]
+    }
   },
   {
     "name": "Full-Stack Web Development",
@@ -25,7 +33,11 @@
     "evidence": [
       { "name": "PRX Vault", "detail": "member search cut to about a second, bundle and image weight reduced, accessibility pass" },
       { "name": "Let's Lyric", "detail": "workspaces UI, real-time stage monitor over WebSockets, Bible reference parser" }
-    ]
+    ],
+    "graph": {
+      "layers": [["Database"], ["API"], ["Interface"], ["Search", "Dashboards", "Uploads"]],
+      "edges": [["Database", "API"], ["API", "Interface"], ["Interface", "Search"], ["Interface", "Dashboards"], ["Interface", "Uploads"]]
+    }
   },
   {
     "name": "CLI & Automation Tools",
@@ -35,7 +47,11 @@
       { "name": "Baker", "detail": "Python CLI with diff, plan and apply for object storage, used at PRX Vault to cut a three-hour job to 15 minutes" },
       { "name": "FINX", "detail": "local-first, encrypted financial-analyst CLI with tax reports, insights and dashboards" },
       { "name": "Platform Recipes (Continuous Delivery Pty Ltd)", "detail": "cross-platform Go CLI scanning repository dependencies; Koala desktop Markdown editor" }
-    ]
+    ],
+    "graph": {
+      "layers": [["Manual job"], ["diff"], ["Review plan"], ["apply"]],
+      "edges": [["Manual job", "diff"], ["diff", "Review plan"], ["Review plan", "apply"]]
+    }
   },
   {
     "name": "AI-Assisted Engineering Setup",
@@ -44,6 +60,10 @@
     "evidence": [
       { "name": "PRX Vault", "detail": "Claude Code skills and pre-PR checks shared by engineers and agents" },
       { "name": "Let's Lyric", "detail": "a data-model redesign delivered in gated waves with AI agents" }
-    ]
+    ],
+    "graph": {
+      "layers": [["Engineer", "AI agent"], ["Skills"], ["Verification"], ["Merge"]],
+      "edges": [["Engineer", "Skills"], ["AI agent", "Skills"], ["Skills", "Verification"], ["Verification", "Merge"]]
+    }
   }
 ]

@@ -17,6 +17,8 @@
     script.dataset.signal = 'sebastian-romerol';
     script.dataset.label = 'Ask about Sebastian';
     script.dataset.greeting = greeting;
-    script.dataset.accent = '#0284c7'; // --color-brand-strong in tokens.css
+    script.dataset.accent = '#b7410e'; // --color-brand-strong in tokens.css
+    // Lets a page offer its own button for the chat (window.SignalWidget.open()).
+    script.addEventListener('load', () => document.dispatchEvent(new Event('signal-ready')));
     document.body.appendChild(script);
 })();
