@@ -30,11 +30,14 @@ Everything you need to change lives in two JSON files. There is no build step.
 1. Fork or clone this repository.
 2. Replace the contents of `cv.json` with your own data. It follows the [JSON Resume v1.0.0 schema](schema/resume.schema.json) with a few optional extensions, all read by the portfolio page only except the first: `work[].categorized_highlights` (see below); `basics.facts`, short phrases shown as tags above the summary and set in bold where the summary repeats them; `projects[].graph` (see Graphs below); and `education[].resources`, a list of `{ "title", "url", "type", "credit", "poster" }` links. The first YouTube resource becomes a muted, click-to-play video with its credit as the caption. A line break (`\n`) in `basics.summary` starts a new paragraph. Leave `endDate` out for a current role.
 3. Replace `services.json` with the services you offer, each with `evidence` naming the job or project in `cv.json` that backs it (the validator checks this) and an optional `graph`, or an empty array `[]` to hide the section.
-4. Replace `featured.json` with one video and a few posts you want visitors to see first, or delete the file to hide them. The video sits in the hero as a portrait card and loads only when the visitor presses play; its `"poster": "assets/img/your-photo.jpg"` is the portrait.
-5. Validate: `python3 scripts/validate-cv.py` (no dependencies).
-6. Preview locally: `python3 -m http.server 8000`, then open `http://localhost:8000`.
-7. Swap the icons in `assets/img/` (`favicon.svg`, `favicon.png`, `apple-touch-icon.png`) and the social card `assets/img/og.jpg`, and change the colours in `assets/css/tokens.css` if you like.
-8. Push to a repository named `<your-user>.github.io` and GitHub Pages serves it. For a custom domain, edit `CNAME` and point your DNS at GitHub Pages.
+4. Replace `featured.json` with one video and a few posts you want visitors to see first, or delete the file to hide them. The video sits in the hero as a portrait card; its `"poster": "assets/img/your-photo.jpg"` is the portrait. The video and the posts play on the page, in a sheet, and only load from LinkedIn when the visitor clicks; each shows a link to its source.
+5. Update the `<title>` and the description tags in the `<head>` of `index.html` and `views/cv.html`. Everything visible on the pages (name, headline, location) is filled from `cv.json`; the `<head>` is the one place that cannot be, because search engines and link previews do not run scripts. The validator fails if the two drift apart.
+6. Validate: `python3 scripts/validate-cv.py` (no dependencies).
+7. Preview locally: `python3 -m http.server 8000`, then open `http://localhost:8000`.
+8. Swap the icons in `assets/img/` (`favicon.svg`, `favicon.png`, `apple-touch-icon.png`) and the social card `assets/img/og.jpg`, and change the colours in `assets/css/tokens.css` if you like.
+9. Push to a repository named `<your-user>.github.io` and GitHub Pages serves it. For a custom domain, edit `CNAME` and point your DNS at GitHub Pages.
+
+When you change a CSS or JS file, bump the `?v=` number on its link in `index.html` and `views/cv.html`. GitHub Pages lets browsers keep files for ten minutes, and without the bump a returning visitor can get the new page with the old styles.
 
 The printable CV at `views/cv.html` is deliberately plain so that applicant tracking systems and OCR tools can read it. Keep it that way: no icons, no columns, no images.
 

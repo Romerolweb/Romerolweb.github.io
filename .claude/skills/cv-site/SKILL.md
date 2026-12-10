@@ -28,7 +28,7 @@ Read `references/cv-json-guide.md` before writing cv.json content. It has the fi
 ## Setting the template up for a new person
 
 1. Replace the owner's data, not the structure. Rewrite `basics`, `work`, `education`, `skills`, `projects`, `languages`; delete `awards`, `publications`, and `certificates` if the person has none (the CV hides empty sections). Replace `services.json` or set it to `[]`.
-2. Replace `CNAME` with the new domain or delete the file. Replace the icons in `assets/img/` (`favicon.svg`, `favicon.png`, `apple-touch-icon.png`), the social card `assets/img/og.jpg` and the links in `llms.txt`. Update the name and description in the `<head>` of both HTML pages, the `<h1>` fallback in the hero, and the footer line. Grep the repository for the previous owner's name to catch stragglers.
+2. Replace `CNAME` with the new domain or delete the file. Replace the icons in `assets/img/` (`favicon.svg`, `favicon.png`, `apple-touch-icon.png`), the social card `assets/img/og.jpg` and the links in `llms.txt`. Update the name and description in the `<head>` of both HTML pages (the validator checks them against cv.json); everything visible is filled from cv.json through `data-cv` attributes. Grep the repository for the previous owner's name to catch stragglers.
 3. Run `python3 scripts/validate-cv.py`. Fix every reported problem; the validator exits non-zero so it can run in CI.
 4. Preview with `python3 -m http.server 8000`, open both pages, and check the browser console is empty. Click through the role chips on both pages. Print `views/cv.html` to PDF and look at the first page: it should be full, with no half-empty page caused by a long first entry.
 5. Grep for emails, phone numbers, and secrets before the first push. The template deliberately keeps email out of cv.json and links to social profiles instead; recruiters reach people through LinkedIn, and a public email on a static site is harvested within days.
@@ -58,6 +58,7 @@ Edit `assets/css/tokens.css` first. Fonts, brand colours, neutrals, type scale, 
 ## Before you say it is done
 
 - `python3 scripts/validate-cv.py` passes.
+- If a CSS or JS file changed, the `?v=` number on its link in `index.html` and `views/cv.html` went up, so a returning visitor's browser does not pair the new page with cached old files.
 - Both pages load with an empty console; the role chips, the mobile menu, and the project and service sheets work (they open on click, close on Escape and on a click outside).
 - The printed CV starts on a full first page and no entry heading is orphaned at the bottom of a page.
 - No personal email, phone number, or secret is in the repository or its history.

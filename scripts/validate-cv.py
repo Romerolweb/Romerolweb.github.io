@@ -2,11 +2,13 @@
 """Validate cv.json against the vendored JSON Resume v1.0.0 schema. No dependencies.
 
 Also checks that every service in a sibling services.json names, as evidence,
-a work or project entry from cv.json, and that every `graph` on a project or
-service only joins labels it declares.
+a work or project entry from cv.json, that every `graph` on a project or
+service only joins labels it declares, and that the <head> of each page still
+names the person in cv.json.
 
 Usage: python3 scripts/validate-cv.py [path/to/cv.json]
 """
+import html
 import json
 import re
 import sys
@@ -81,6 +83,22 @@ def main():
                 errors.append(f"work[{job.get('name')}].categorized_highlights.{role}: must be a list of strings")
     for project in data.get("projects", []):
         check_graph(project.get("graph"), f"projects[{project.get('name')}]", errors)
+    # The pages take the name and headline from cv.json at run time. The <head> cannot,
+    # because crawlers and link previews do not run scripts, so it is checked here instead.
+    name, label = data["basics"]["name"], html.escape(data["basics"].get("label", ""))
+    for page in ("index.html", "views/cv.html"):
+        page_file = target.parent / page
+        if not page_file.exists():
+            continue
+        head = page_file.read_text().split("</head>")[0]
+        title = re.search(r"<title>(.*?)</title>", head, re.S)
+        if not title or not title.group(1).strip().startswith(name):
+            errors.append(f"{page}: <title> must start with basics.name ({name!r})")
+        description = re.search(r'<meta name="description" content="([^"]*)"', head)
+        if not description or name not in description.group(1):
+            errors.append(f"{page}: the meta description must mention basics.name ({name!r})")
+        elif page == "index.html" and label not in description.group(1):
+            errors.append(f"{page}: the meta description must carry basics.label ({label!r})")
     services_file = target.parent / "services.json"
     if services_file.exists():
         built = {entry["name"] for entry in data.get("work", []) + data.get("projects", [])}

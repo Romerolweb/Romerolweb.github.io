@@ -21,16 +21,18 @@
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
     <link rel="alternate" type="application/json" href="cv.json" title="CV as JSON Resume" />
     <link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/tokens.css" />
-    <link rel="stylesheet" href="assets/css/site.css" />
+    <link rel="preload" href="cv.json" as="fetch" crossorigin />
+    <!-- Bump ?v= whenever a CSS or JS file changes, so a returning visitor never pairs this page with cached old files. -->
+    <link rel="stylesheet" href="assets/css/tokens.css?v=2" />
+    <link rel="stylesheet" href="assets/css/site.css?v=2" />
   </head>
   <body>
     <noscript><p class="container">This page needs JavaScript. The full CV is available as <a href="cv.json">JSON Resume data</a>.</p></noscript>
     <header class="site-header">
       <div class="container">
-        <a class="logo" href="#" aria-label="Sebastian Romero Laguna, home">
-          <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><path d="M21 49V15h13l9 9-9 9H21m11 0 12 16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g fill="var(--color-surface)" stroke="currentColor" stroke-width="4"><circle cx="21" cy="15" r="5"/><circle cx="43" cy="24" r="5"/><circle cx="21" cy="49" r="5"/><circle cx="44" cy="49" r="5"/></g></svg>
-          Sebastian
+        <a class="logo" href="#" aria-label="Back to the top">
+          <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><path d="M18 52V12h14a11 11 0 0 1 0 22H18m14 0 14 18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="12" r="6" fill="currentColor"/><circle cx="18" cy="52" r="6" fill="currentColor"/><circle cx="46" cy="52" r="6" fill="var(--color-brand)"/></svg>
+          <span data-cv="first-name"></span>
         </a>
         <span id="here" class="here" aria-hidden="true"></span>
         <nav class="nav" aria-label="Main navigation">
@@ -66,8 +68,8 @@
         <div class="container hero-grid">
           <button id="hero-video" class="hero-video" hidden></button>
           <div class="hero-copy">
-            <h1 id="hero-title" class="hero-name">Sebastian Romero Laguna</h1>
-            <p class="hero-label">Software Engineer | Full-Stack, AI &amp; Security</p>
+            <h1 id="hero-title" class="hero-name" data-cv="name"></h1>
+            <p class="hero-label" data-cv="label"></p>
             <div id="hero-actions" class="btn-row">
               <a href="views/cv.html" class="btn btn-solid" data-role-link>View full CV</a>
             </div>
@@ -163,13 +165,13 @@
 
     <footer class="site-footer">
       <div class="container">
-        <p>&copy; <span id="current-year"></span> Sebastian Romero Laguna</p>
-        <p>Brisbane, QLD, Australia</p>
+        <p>&copy; <span id="current-year"></span> <span data-cv="name"></span></p>
+        <p data-cv="place"></p>
       </div>
     </footer>
 
-    <script src="assets/js/cv-utils.js"></script>
-    <script src="assets/js/site.js"></script>
-    <script src="assets/js/signal-widget.js"></script>
+    <script src="assets/js/cv-utils.js?v=2"></script>
+    <script src="assets/js/site.js?v=2"></script>
+    <script src="assets/js/signal-widget.js?v=2"></script>
   </body>
 </html>

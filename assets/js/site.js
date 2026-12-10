@@ -113,8 +113,17 @@ function renderCV() {
     const { basics } = data;
     const profiles = basics.profiles.filter(p => p.url && p.url !== basics.url);
 
-    document.querySelector('.hero-name').textContent = basics.name;
-    document.querySelector('.hero-label').textContent = basics.label;
+    // Every name, headline and place on the page is filled from cv.json through data-cv.
+    const { city, region, countryCode } = basics.location || {};
+    const country = countryCode ? new Intl.DisplayNames(['en'], { type: 'region' }).of(countryCode) : '';
+    const fill = {
+        name: basics.name,
+        'first-name': basics.name.split(' ')[0],
+        label: basics.label,
+        place: [city, region, country].filter(Boolean).join(', '),
+    };
+    document.querySelectorAll('[data-cv]').forEach(el => { el.textContent = fill[el.dataset.cv]; });
+    document.title = `${basics.name} - ${basics.label.split('|')[0].trim()}`;
     byId('hero-actions').insertAdjacentHTML('beforeend',
         profiles.map(p => link(p.url, esc(p.network), 'btn')).join(''));
 
@@ -186,7 +195,7 @@ function tile(item, index, kind, text) {
             <h3><button type="button" class="tile-open" data-${kind}="${index}">${esc(item.name)}</button></h3>
             <p>${text}</p>
             ${tags(more > 0 ? [...shown, `+${more}`] : shown)}
-            <span class="plus" aria-hidden="true"></span>
+            <span class="cue" style="--i:${index}" aria-hidden="true"></span>
         </article>`;
 }
 
@@ -277,6 +286,8 @@ function renderEducationVideo(video) {
         iframe.src = `https://www.youtube-nocookie.com/embed/${youTubeId(video.url)}?autoplay=1&mute=1&playsinline=1&rel=0`;
         iframe.title = video.title;
         iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
+        // YouTube refuses to play an embed that does not say which site it is on.
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
         iframe.allowFullscreen = true;
         event.currentTarget.replaceWith(iframe);
     });
@@ -380,11 +391,27 @@ document.addEventListener('click', event => {
    loads from that site until the visitor presses play. */
 const EMBED_ORIGIN = 'https://www.linkedin.com/embed/';
 
+// A LinkedIn post address carries its activity number, which is all its embed needs.
+function embedOf(item) {
+    if (String(item.embed).startsWith(EMBED_ORIGIN)) return item.embed;
+    const id = /activity-(\d+)/.exec(item.url || '');
+    return id ? `${EMBED_ORIGIN}feed/update/urn:li:activity:${id[1]}?compact=1` : '';
+}
+
+// Plays the post on this page; the link under it is the source, for anyone who wants to check.
+function openEmbed(item) {
+    openSheet(`
+        <h2 id="sheet-title">${esc(item.title)}</h2>
+        <iframe class="embed" src="${esc(embedOf(item))}" title="${esc(item.title)}"
+            style="height:${Number(item.height) || 399}px" allowfullscreen></iframe>
+        <p>${esc(item.caption || item.description || '')} ${link(item.url, 'See the source on LinkedIn')}</p>`);
+}
+
 function renderFeatured(featured) {
     if (!featured) return;
     const { video, posts = [] } = featured;
 
-    if (video && String(video.embed).startsWith(EMBED_ORIGIN)) {
+    if (video && embedOf(video)) {
         const button = byId('hero-video');
         button.innerHTML = `
             ${video.poster ? `<img src="${esc(video.poster)}" alt="" width="1008" height="798" />` : ''}
@@ -394,21 +421,26 @@ function renderFeatured(featured) {
             const photo = new URL(video.poster, document.baseURI).href;
             document.querySelector('.hero-bg').style.setProperty('--photo', `url("${photo}")`);
         }
-        button.addEventListener('click', () => openSheet(`
-            <h2 id="sheet-title">${esc(video.title)}</h2>
-            <iframe class="embed" src="${esc(video.embed)}" title="${esc(video.title)}"
-                style="height:${Number(video.height) || 399}px" allowfullscreen></iframe>
-            <p>${esc(video.caption)} ${link(video.url, 'Open the post on LinkedIn')}</p>`));
+        button.addEventListener('click', () => openEmbed(video));
         button.hidden = false;
     }
 
     if (posts.length) {
         byId('posts').innerHTML = `
             <h3>${esc(featured.title)}</h3>
-            <div class="strips-row">${posts.map(post => `
-                <a class="strip" href="${esc(post.url)}" target="_blank" rel="noopener noreferrer">
+            <div class="strips-row">${posts.map((post, i) => `
+                <a class="strip" href="${esc(post.url)}" data-post="${i}" target="_blank" rel="noopener noreferrer">
                     <strong>${esc(post.title)}</strong><span>${esc(post.description)}</span>
+                    <i class="cue" style="--i:${i}" aria-hidden="true"></i>
                 </a>`).join('')}</div>`;
+        // A plain click plays the post here; the link itself still leads to the source.
+        byId('posts').addEventListener('click', event => {
+            const strip = event.target.closest('[data-post]');
+            const post = strip && posts[strip.dataset.post];
+            if (!post || !embedOf(post) || event.metaKey || event.ctrlKey || event.shiftKey) return;
+            event.preventDefault();
+            openEmbed(post);
+        });
         byId('posts').hidden = false;
     }
 }
