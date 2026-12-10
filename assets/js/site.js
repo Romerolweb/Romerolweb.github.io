@@ -389,8 +389,8 @@ document.addEventListener('click', event => {
     if (event.target.closest('[data-signal-open]') && window.SignalWidget) window.SignalWidget.open();
 });
 
-/* Featured video and posts. The video is a third-party embed, so nothing
-   loads from that site until the visitor presses play. */
+/* Featured video and posts, both played by LinkedIn's own embed. The posts load
+   from that site only when the visitor opens one. */
 const EMBED_ORIGIN = 'https://www.linkedin.com/embed/';
 
 // A LinkedIn post address carries its activity number, which is all its embed needs.
@@ -414,17 +414,48 @@ function renderFeatured(featured) {
     const { video, posts = [] } = featured;
 
     if (video && embedOf(video)) {
-        const button = byId('hero-video');
-        button.innerHTML = `
-            ${video.poster ? `<img src="${esc(video.poster)}" alt="" width="1008" height="798" />` : ''}
-            <span class="play" aria-hidden="true"></span>
-            <span class="hero-video-text"><strong>${esc(video.title)}</strong><span>${esc(video.note || '')}</span></span>`;
+        const figure = byId('hero-video');
+        figure.innerHTML = `
+            <div class="hero-video">
+                <button type="button" class="hero-poster">
+                    ${video.poster ? `<img src="${esc(video.poster)}" alt="" width="1008" height="798" />` : ''}
+                    <span class="play" aria-hidden="true"></span>
+                    <span class="hero-video-text"><strong>${esc(video.title)}</strong><span>${esc(video.note || '')}</span></span>
+                </button>
+            </div>
+            <figcaption>${link(video.url, 'See the source on LinkedIn')}</figcaption>`;
         if (video.poster) {
             const photo = new URL(video.poster, document.baseURI).href;
             document.querySelector('.hero-bg').style.setProperty('--photo', `url("${photo}")`);
         }
-        button.addEventListener('click', () => openEmbed(video));
-        button.hidden = false;
+        // The player is fetched once the page itself has loaded, so one press on its play button
+        // starts the video. With a pointer the portrait stays until the pointer reaches it; on a
+        // touch screen the player takes its place as soon as it is ready. A visitor who asked
+        // the browser to save data gets the player only on pressing the portrait.
+        const card = figure.firstElementChild;
+        const poster = card.firstElementChild;
+        const reveal = () => {
+            if (document.activeElement === poster) card.querySelector('iframe').focus();
+            poster.remove();
+        };
+        const load = () => {
+            if (card.querySelector('iframe')) return;
+            const iframe = document.createElement('iframe');
+            iframe.src = embedOf(video);
+            iframe.title = video.title;
+            iframe.allowFullscreen = true;
+            iframe.addEventListener('load', () => {
+                if (!window.matchMedia('(hover: hover)').matches || poster.matches(':hover')) reveal();
+                else poster.addEventListener('pointerenter', reveal, { once: true });
+            });
+            card.prepend(iframe);
+        };
+        poster.addEventListener('click', () => { load(); reveal(); });
+        if (!(navigator.connection && navigator.connection.saveData)) {
+            if (document.readyState === 'complete') load();
+            else window.addEventListener('load', load, { once: true });
+        }
+        figure.hidden = false;
     }
 
     if (posts.length) {
