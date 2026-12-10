@@ -428,33 +428,18 @@ function renderFeatured(featured) {
             const photo = new URL(video.poster, document.baseURI).href;
             document.querySelector('.hero-bg').style.setProperty('--photo', `url("${photo}")`);
         }
-        // The player is fetched once the page itself has loaded, so one press on its play button
-        // starts the video. With a pointer the portrait stays until the pointer reaches it; on a
-        // touch screen the player takes its place as soon as it is ready. A visitor who asked
-        // the browser to save data gets the player only on pressing the portrait.
+        // LinkedIn's player takes the portrait's place only when the visitor asks for it. Loading it
+        // on every visit made LinkedIn refuse some of them, which left an error where the portrait was.
         const card = figure.firstElementChild;
         const poster = card.firstElementChild;
-        const reveal = () => {
-            if (document.activeElement === poster) card.querySelector('iframe').focus();
-            poster.remove();
-        };
-        const load = () => {
-            if (card.querySelector('iframe')) return;
+        poster.addEventListener('click', () => {
             const iframe = document.createElement('iframe');
             iframe.src = embedOf(video);
             iframe.title = video.title;
             iframe.allowFullscreen = true;
-            iframe.addEventListener('load', () => {
-                if (!window.matchMedia('(hover: hover)').matches || poster.matches(':hover')) reveal();
-                else poster.addEventListener('pointerenter', reveal, { once: true });
-            });
-            card.prepend(iframe);
-        };
-        poster.addEventListener('click', () => { load(); reveal(); });
-        if (!(navigator.connection && navigator.connection.saveData)) {
-            if (document.readyState === 'complete') load();
-            else window.addEventListener('load', load, { once: true });
-        }
+            card.replaceChildren(iframe);
+            iframe.focus();
+        });
         figure.hidden = false;
     }
 

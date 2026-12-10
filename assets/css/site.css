@@ -338,7 +338,7 @@ a {
   background: var(--color-night);
 }
 
-/* The portrait stands in for the player until the player has loaded under it. */
+/* The portrait stands in for the player until the visitor presses it. */
 .hero-poster,
 .hero-video iframe {
   position: absolute;
