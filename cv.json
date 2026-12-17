@@ -3,7 +3,7 @@
     "name": "Sebastian Romero Laguna",
     "label": "Software Engineer | Full-Stack, AI & Security",
     "url": "https://romerolweb.github.io",
-    "summary": "Software Engineer who ships full-stack products and makes existing systems faster, safer and easier to operate.\nIn the current role at PRX Vault (Brisbane), made member search 89% faster, integrated partner APIs with reconciliation and heartbeat monitoring, turned a three-hour manual operations job into a 15-minute one with a tool that engineers and AI agents can both run safely, and found security vulnerabilities before they reached production.\nWorks daily with AI coding agents (Claude Code) and builds the skills, command-line tools and guardrails that keep their output reviewable, backed by benchmarks, pull-request review and written architecture decisions. Professional experience since 2017 across Colombia, the United States and Australia. Master of Information Technology (Networks and Information Security major, Artificial Intelligence minor), CQUniversity, 2025.",
+    "summary": "Software Engineer who ships full-stack products and makes existing systems faster, safer and easier to operate.\nAt PRX Vault (Brisbane, 2026), made member search 89% faster, integrated partner APIs with reconciliation and heartbeat monitoring, turned a three-hour manual operations job into a 15-minute one with a tool that engineers and AI agents can both run safely, and found security vulnerabilities before they reached production. Now owns the Let's Lyric platform end to end, a real-time presentation service for churches in Australia, New Zealand and Spain.\nWorks daily with AI coding agents (Claude Code) and builds the skills, command-line tools and guardrails that keep their output reviewable, backed by benchmarks, pull-request review and written architecture decisions. Professional experience since 2017 across Colombia, the United States and Australia. Master of Information Technology (Networks and Information Security major, Artificial Intelligence minor), CQUniversity, 2025.",
     "facts": [
       "Claude Code",
       "search 89% faster",
@@ -41,10 +41,40 @@
   },
   "work": [
     {
+      "name": "Let's Lyric",
+      "position": "Software Engineer (Part-time)",
+      "url": "https://letslyric.app",
+      "startDate": "2026-04",
+      "summary": "Real-time presentation and collaboration platform for churches across Australia, New Zealand and Spain, built as services (Next.js, Fastify, Spring Boot, Go, PostgreSQL, Redis).",
+      "location": "Remote",
+      "categorized_highlights": {
+        "Software Engineer": [
+          "Owns the platform end to end as it grows, making it more secure, scalable and faster across infrastructure, code and query optimisation.",
+          "Resolved real-time sync issues in collaborative rooms where several hosts and guests present content at the same time.",
+          "Built notifications and chat as loosely coupled, highly cohesive distributed services.",
+          "Rebuilt the catalog API on Fastify (TypeScript) with Zod schemas driving validation, serialization and a generated OpenAPI contract, running every request as the signed-in user so PostgreSQL row-level security is the single authorization layer.",
+          "Delivered the real-time stage monitor across the Spring Boot (Java) rooms service and web client, with Redis-backed layouts and optimistic versioning over STOMP WebSockets."
+        ],
+        "Data": [
+          "Migrated shared data into tenant-isolated silos through ETL, so each tenant owns and controls its own data.",
+          "Designed the workspaces and teams data model (19 tables, 44 row-level security policies) and its idempotent ETL, with 16 reconciliation invariants showing zero violations on rollout."
+        ],
+        "DevOps": [
+          "Automated delivery with GitHub Actions gates (lint, typecheck, tests against real migrations in PGlite, OpenAPI check), Fly.io deploys with gitleaks secret scanning and a phased migration rollout script.",
+          "Ran Kafka in the early platform, then recorded an ADR to replace it with a simpler, cheaper messaging service after finding it too heavy and slow for the current user base."
+        ],
+        "Leadership": [
+          "Grew Let's Lyric from one application into an ecosystem of tools across several projects, run through a Linear-based framework that takes AI agents from context and planning to execution.",
+          "Delivered the redesign in gated waves with AI coding agents and a verification gate before each merge, maintaining agent skills, ADRs and pull-request review."
+        ]
+      }
+    },
+    {
       "name": "PRX Vault",
       "position": "Software Developer (Contract)",
       "url": "https://prxvault.com",
       "startDate": "2026-01",
+      "endDate": "2026-12",
       "summary": "Full-stack development, partner integrations, observability and data architecture on a consumer cashback and rewards platform (Next.js, TypeScript, Supabase, PostgreSQL, Deno, Hono, Sentry), plus Python automation used by both engineers and AI agents.",
       "location": "Brisbane, Australia (Remote)",
       "categorized_highlights": {
@@ -52,16 +82,17 @@
           "Made member search 89% faster (3.5–6 seconds down to 0.4–1.2): traced requests and network timings to find serverless functions running in the US, far from the database, and moved them to a nearby region; together with architectural changes, a ranked PostgreSQL full-text search (99% smaller responses) and query optimisations.",
           "Integrated two cashback partners end to end on serverless functions (Deno, Hono): paginated catalogue sync, idempotent user provisioning, transaction sync that fails fast on unknown states, and notifications that never block a sync, with Zod-validated boundaries and tests.",
           "Built a reconciliation job that recovers partner webhooks that never arrived, on a daily and weekly schedule: writes are insert-if-absent, a status only moves forward, and a dry-run mode shows the changes first.",
-          "Proposed CloudEvents, the CNCF event standard, which the team adopted, and used it for an event-driven notification outbox (pgmq): delayed sends, retries, idempotency keys and dead-lettering, so one bad message never blocks a batch.",
+          "Proposed CloudEvents, the CNCF event standard, which the team adopted, and used it for an event-driven notification outbox (pgmq) serving 5,000–8,000 members: delayed sends, retries, idempotency keys and dead-lettering, so one bad message never blocks a batch.",
           "Set the architecture for 30+ serverless functions: a Hono app factory with standard error codes, a timeout-aware API client, and the same handler, service and schema layout in every function.",
           "Designed the move to one catalogue table and one ledger in integer cents for every partner, replacing per-partner tables and a three-way balance query; backfills verify every cent per member before old tables are dropped.",
           "Designed Baker, a Python CLI (Pydantic) that engineers and AI agents can both run safely: diff, saved plan and apply, protected environments, backups before overwrite, and no stored secrets. It matches related records across large data sets in seconds and turned a three-hour manual job into a 15-minute one.",
           "Built Claude Code skills and a pre-PR verification script so AI coding agents and engineers follow the same conventions; used agents (Claude Code, Herdr) with IDE checks (WebStorm) while keeping architecture and requirements under human judgement.",
           "Found security vulnerabilities through AI-assisted review and fixed them before release, and closed write paths so balances change only through server-side functions.",
+          "Kept improving the user experience by tracing how data flows through the application (curl, dig, traceroute, Chrome DevTools, HAR files analysed with Python), mapping it in Mermaid diagrams, then proposing and implementing changes to those flows.",
           "Improved accessibility (keyboard navigation, focus trapping, reduced motion, jsx-a11y lint), and shipped detail pages, SEO-friendly brand URLs and stricter signup validation."
         ],
         "DevOps": [
-          "Made every scheduled job observable: a shared Sentry Crons helper sends one heartbeat per run and creates each monitor from code, so a sync that stops raises an alert instead of failing silently; a test keeps the monitors in step with Sentry.",
+          "Made every scheduled job observable: a shared Sentry Crons helper sends one heartbeat per run and creates each monitor from code, so a sync that stops raises an alert instead of failing silently; it surfaced many ETL sync failures that were then fixed, and a test keeps the monitors in step with Sentry.",
           "Reported serverless function failures to Sentry with function tags and parsed stack traces, added alerts for stuck or out-of-order transactions, and removed personal data from logs.",
           "Automated a daily asset reconciliation into object storage, added automatic retries to batch runs, and centralised configuration behind a schema-validated accessor.",
           "Built GitHub Actions gates that run only what a change touches behind one stable required check, plus Deno check, lint and test for serverless functions and a pull-request evidence template.",
@@ -71,6 +102,7 @@
         ],
         "Leadership": [
           "Conducted a platform security audit and presented a remediation report and security roadmap to engineering leadership.",
+          "Reviewed almost every major feature in the final semester, catching security issues and an architectural flaw that would have caused exponential data growth before they shipped.",
           "Wrote or co-wrote 11 Architecture Decision Records (search, logo delivery, serverless design, a cross-partner brand layer, shared catalogue and ledger) and agreed designs with other engineers before implementation.",
           "Delivered features in an agile team and documented processes, scripts and benchmarks so decisions stay traceable."
         ],
@@ -116,7 +148,8 @@
       "location": "Brisbane, Australia",
       "categorized_highlights": {
         "Software Engineer": [
-          "Wrote technical guides on Kubernetes and multi-cloud deployment, based on hands-on deployments with Terraform on AWS, Azure and GCP."
+          "Wrote technical guides on Kubernetes and multi-cloud deployment, based on hands-on deployments with Terraform on AWS, Azure and GCP.",
+          "Evaluated AI coding assistants (Kiro, GitHub Copilot) on following infrastructure documentation; they could not do it reliably unaided, so the AWS, GCP and Azure cluster guides were written by hand with AI assistance."
         ],
         "DevOps": [
           "Evaluated AWS EKS, Azure AKS, GCP and Rancher for container orchestration through proof-of-concept work.",
@@ -591,8 +624,32 @@
       }
     },
     {
+      "name": "Koala",
+      "description": "Desktop Markdown reader and editor with a Go backend (Wails) and a React/TypeScript interface, built and maintained for over a year; upgraded to Wails v3.",
+      "highlights": [
+        "Gitignore-aware folder scanning with negation support and native .md file handling.",
+        "Imports .docx and .odt documents, and renders Mermaid and D2 diagrams."
+      ],
+      "keywords": [
+        "Go",
+        "Wails",
+        "React",
+        "TypeScript",
+        "Mermaid",
+        "D2"
+      ],
+      "url": "https://koala.md",
+      "roles": [
+        "Software Engineer"
+      ],
+      "graph": {
+        "layers": [["Folders", "Docx / ODT"], ["Go core"], ["React UI"], ["Mermaid", "D2"]],
+        "edges": [["Folders", "Go core"], ["Docx / ODT", "Go core"], ["Go core", "React UI"], ["React UI", "Mermaid"], ["React UI", "D2"]]
+      }
+    },
+    {
       "name": "Lingua Verse",
-      "description": "Language-learning web app (Next.js, MongoDB) with AI grammar feedback from Gemini through Google Genkit.",
+      "description": "Language-learning web app (Next.js, MongoDB) with AI grammar feedback from Gemini through Google Genkit, using RAG-style context to explain each correction.",
       "highlights": [
         "Built an AI grammar-feedback flow on Google Genkit and Gemini that returns schema-validated (Zod) feedback and alternative sentence structures.",
         "Built quiz, category and progress APIs with an admin content builder, a Docker development environment and Vitest tests."
@@ -714,7 +771,8 @@
         "AI-Assisted Debugging",
         "AI-Assisted Security Review",
         "LLM APIs (Gemini)",
-        "Machine Learning (CNN, Regression, Clustering)"
+        "Machine Learning (CNN, Regression, Clustering)",
+        "Model Context Protocol (MCP)"
       ]
     },
     {
@@ -739,6 +797,7 @@
         "pandas",
         "scikit-learn",
         "Plotly",
+        "PyTorch",
         "Genkit"
       ]
     },
@@ -759,7 +818,9 @@
         "Sentry (Error Tracking, Cron Heartbeats)",
         "Vercel",
         "Fly.io",
-        "Cloudflare R2"
+        "Cloudflare R2",
+        "Kafka",
+        "Terramate"
       ]
     },
     {
@@ -804,7 +865,8 @@
         "Confluence",
         "JetBrains WebStorm",
         "Herdr",
-        "Draw.io"
+        "Draw.io",
+        "Linear"
       ]
     }
   ],
@@ -821,6 +883,6 @@
   "meta": {
     "canonical": "https://github.com/jsonresume/resume-schema/blob/v1.0.0/schema.json",
     "version": "v1.0.0",
-    "lastModified": "2026-12-10"
+    "lastModified": "2026-12-17"
   }
 }

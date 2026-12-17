@@ -327,8 +327,8 @@ function renderServices(services, profiles) {
 /* Closing: the career as a path graph. One node per employer in the order they
    were joined, and a last, open node for whoever is reading. */
 const careerColumns = [
-    [window.matchMedia('(min-width: 1000px)'), 6],
-    [window.matchMedia('(min-width: 560px)'), 4]
+    [window.matchMedia('(min-width: 1000px)'), 7],
+    [window.matchMedia('(min-width: 560px)'), 5]
 ];
 
 function careerSvg(stops, columns) {
