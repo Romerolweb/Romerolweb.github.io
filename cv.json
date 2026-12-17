@@ -624,7 +624,7 @@
       }
     },
     {
-      "name": "Koala",
+      "name": "koala.md",
       "description": "Desktop Markdown reader and editor (Go with Wails, React/TypeScript), first built at Platform Recipes, then extended on my own for a year with the owner's permission, adding most of its features and a reworked user experience; upgraded to Wails v3.",
       "highlights": [
         "Gitignore-aware folder scanning with negation support and native .md file handling.",
